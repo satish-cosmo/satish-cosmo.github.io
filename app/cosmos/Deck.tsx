@@ -1,7 +1,7 @@
 'use client'
 import {useLayoutEffect,useState} from 'react'
 import {flushSync} from 'react-dom'
-import {credentials,linked,pieces} from './content'
+import {credentials,linked,pieces,stops as ids,contentsIndex} from './content'
 import Motion from './Motion'
 import {bindSwipe,reveal} from './swipe'
 
@@ -9,12 +9,14 @@ const descriptions=[
  'What happens when two AI agents have to agree on a deal? I built TruNego to explore how they negotiate and make decisions.',
  'How do you make a grocery run fit on a phone? I built Basketly so shoppers in Bhimavaram can browse categories, search for groceries and put together a basket.'
 ]
-const chapters=['About me','Selected work','My book','Toolkit','Contact']
-const ids=['about','work','book','tools','contact']
+const chapters=['About me','TruNego','Basketly','My book','Toolkit','Contact']
+
 
 function Chapter({index}:{index:number}){
  const page=ids[index]
  const next=(index+1)%ids.length
+ const i=page==='basketly'?1:0
+ const [name,type,key,url]=pieces[i]
  return <>
    <h1 tabIndex={-1} className="sr-title">{chapters[index]} — Satish Kalivarapu</h1>
 {page==="about"&&<section id="about">
@@ -25,12 +27,12 @@ function Chapter({index}:{index:number}){
    <p>One question led me to build <a href="/work.html">TruNego</a>. The other became <a href="/book.html">my first book</a>.</p>
    <p>Between classes, I make time for fitness and help organise college events.</p></div></div>
   </section>}
-{page==="work"&&<section id="work" aria-label="Selected work"><div className="window"><div className="track">
-   {pieces.slice(0,2).map(([name,type,key,url],i)=><a className={'project '+key} href={url} key={key}>
+{(page==="work"||page==="basketly")&&<section className="work-page" id={page} aria-label="Selected work"><div className="window">
+   <a className={'project '+key} href={url} key={key}>
     <div><small>02 / Selected work &nbsp; {i+1} of 2</small><h2>{name}</h2><small>{type}</small><p>{descriptions[i]}</p><small className="stack">{i===0?'Python · FastAPI · LangGraph':'Next.js · TypeScript · Supabase'}</small><strong>Visit {name} ↗</strong></div>
     <video muted playsInline loop preload="none" poster={'/'+key+'.webp'} src={'/'+key+'.mp4'} aria-label={name+' website preview'}/>
-   </a>)}
-  </div></div></section>}
+   </a>
+  </div></section>}
 {page==="book"&&<section id="book">
    <a className="jacket" href={pieces[2][3]}><img src="/cosmos-cover.jpg" alt="You Are the Cosmos — A Journey Through Space, by Satish"/></a>
    <div><small>03 / Published May 2, 2025</small><h2>Where does consciousness fit into the <i>universe?</i></h2><p>That question became my first book, <em>You Are the Cosmos</em>.</p><a href={pieces[2][3]} className="magnet">View on Amazon ↗</a></div>
@@ -81,7 +83,7 @@ export default function Deck({initial,children}:{initial:number,children:React.R
    flushSync(()=>{setActive(index);setPreview(-1)})
    document.title=index<0?'Satish Kalivarapu — AI & ML student and author':chapters[index]+' — Satish Kalivarapu'
    if(index>=0){
-    try{sessionStorage.setItem('last-page',String(index))}catch{}
+    try{sessionStorage.setItem('last-page',String(contentsIndex(index)))}catch{}
     main.querySelector<HTMLElement>('.sr-title')?.focus({preventScroll:true})
    }else if(contents){
     const contentsEl=main.querySelector<HTMLElement>('#contents')!
@@ -102,7 +104,7 @@ export default function Deck({initial,children}:{initial:number,children:React.R
    if(reduced.matches){swap();return}
    if(contents||fromIndex||index<0){
     if(!document.startViewTransition){swap();return}
-    const chapter=active<0?index:active
+    const chapter=contentsIndex(active<0?index:active)
     if(contents||fromIndex){
      root.dataset.sample=String(chapter)
      root.dataset.chapter=String(chapter)
@@ -156,7 +158,7 @@ export default function Deck({initial,children}:{initial:number,children:React.R
  },[active])
  return <>
   <Motion key={active}/>
-  {active<0?children:<span className="swipe-note" aria-hidden="true">↔ <span>Drag</span><b>Swipe</b> between chapters</span>}
+  {active<0?children:<span className="swipe-note" aria-hidden="true">↔ <span>Drag</span><b>Swipe</b> {active===1||active===2?'between projects':'between chapters'}</span>}
   {[active,preview].filter(n=>n>=0).map(n=>
    <div key={n} inert={n!==active} className={n===active?'sheet':'sheet swipe-preview'}>
     <Chapter index={n}/>

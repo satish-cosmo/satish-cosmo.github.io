@@ -1,11 +1,12 @@
 import localFont from 'next/font/local'
+import {stops} from './content'
 import Deck from './Deck'
 import './cosmos.css'
 const anton=localFont({src:'../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2'})
 const chapters=['About me','Selected work','My book','Toolkit','Contact']
 const ids=['about','work','book','tools','contact']
 export default function Edition({page='home'}:{page?:string}){
- const index=ids.indexOf(page)
+ const index=stops.indexOf(page)
 
  return <main id="top" className="cosmos" style={{'--headline':anton.style.fontFamily} as React.CSSProperties}>
   <header className="bar"><a className="crest" href="/" aria-label="Satish Kalivarapu home">

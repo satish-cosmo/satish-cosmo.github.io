@@ -7,7 +7,7 @@ export const chapterScript = `
  const select=i=>{
   if(i>=0)root.dataset.sample=String(i)
  }
- const current=chapter(location.href)
+ const current=location.pathname==='/basketly.html'?1:chapter(location.href)
  function remember(i){
   select(i)
   try{sessionStorage.setItem('last-page',String(i))}catch{}

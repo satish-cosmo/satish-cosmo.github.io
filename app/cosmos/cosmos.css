@@ -53,7 +53,7 @@ body:has(.cosmos){margin:0;background:#07070a}
 .bio{border-top:1px solid;display:grid;grid-template-columns:42% 50%;gap:8%}
 .bio>p{font-size:clamp(31px,4vw,90px);line-height:1.02;margin-top:.55em}
 .bio a{text-decoration:underline}
-.cosmos #work{padding:0}
+.cosmos .work-page{padding:0}
 .window{overflow:clip}
 .project{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center;padding:4vw 5vw;min-height:calc(100svh - var(--bar));background:#141316}
 .project h2{font-size:8.6vw;margin:3vw 0 1vw}
@@ -63,10 +63,6 @@ body:has(.cosmos){margin:0;background:#07070a}
 .project.shop{background:#10241b}
 .project.shop video{height:68svh;width:auto;max-width:100%;justify-self:center;border-radius:2vw}
 .project:focus-visible{outline-offset:-6px}
-#work.pinned{height:calc(185svh - var(--bar))}
-.pinned .window{position:sticky;top:var(--bar)}
-.pinned .track{display:flex}
-.pinned .project{flex:0 0 100%}
 .cosmos #book{display:grid;grid-template-columns:40% 50%;gap:10%;align-items:center;perspective:1400px;min-height:90svh;background:#09090b}
 #book h2{font-size:5.6vw;line-height:1.03}
 #book i{color:var(--orange);font-size:1.17em}
@@ -176,13 +172,13 @@ html[data-sample="4"] .sample4{opacity:1;transform:none}
 html[data-locked] .sample{transition:none}
 @media(prefers-reduced-motion:no-preference){
  html[data-trip] .bar{view-transition-name:bar}
- html[data-trip] :is(.plate,#about,#work .window,#book,#tools,#contact){view-transition-name:spread}
+ html[data-trip] :is(.plate,#about,.work-page .window,#book,#tools,#contact){view-transition-name:spread}
  html[data-chapter="0"] :is(.sample0,#about h2),
- html[data-chapter="1"] :is(.sample1 video,.deal video),
+ html[data-chapter="1"] :is(.sample1 video,.project video),
  html[data-chapter="2"] :is(.sample2 img,.jacket),
  html[data-chapter="4"] :is(.sample4,.closing){view-transition-name:detail}
  html[data-trip] .directory{view-transition-name:directory}
- html[data-trip] :is(#book>div,.deal>div,#about .bio,#contact p){view-transition-name:chapter-copy}
+ html[data-trip] :is(#book>div,.project>div,#about .bio,#contact p){view-transition-name:chapter-copy}
  html[data-trip]::view-transition-group(chapter-copy){z-index:5}
  html[data-trip="open"]::view-transition-new(chapter-copy){animation:arrive .34s .43s both}
  html[data-trip="close"]::view-transition-old(chapter-copy){animation:arrive .23s reverse both}
@@ -240,7 +236,6 @@ html[data-locked] .sample{transition:none}
 .sheet.swipe-preview{background:#07070a;position:fixed;inset:var(--bar) 0 0;z-index:11;overflow:hidden;pointer-events:none;will-change:clip-path,transform}
 .swipe-preview:after{display:none}
 .swipe-preview .window{position:static}
-.swipe-preview #work{height:auto}
 .swipe-preview .jacket{transform:rotateY(15deg) rotateZ(-5deg)}
 .swipe-note{position:fixed;top:calc(var(--bar) + 10px);right:4vw;z-index:9;pointer-events:none;font:11px/1.4 monospace;letter-spacing:.035em;color:var(--white);animation:guide 5s forwards}
 .swipe-note b{display:none}

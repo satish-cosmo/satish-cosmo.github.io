@@ -11,9 +11,9 @@ export default function Motion(){
  useLayoutEffect(()=>{
   const main=document.querySelector<HTMLElement>('.cosmos')!
   const find=(s:string)=>main.querySelector<HTMLElement>(s)!
-  const logo=find('.crest'),header=find('.bar'),work=find('#work'),track=find('.track')
+  const logo=find('.crest'),header=find('.bar')
   const legacy=location.hash.slice(1)
-  if(!work&&find('#contents')&&['about','work','book','tools','contact'].includes(legacy)){
+  if(find('#contents')&&['about','work','book','tools','contact'].includes(legacy)){
    location.replace('/'+legacy+'.html')
    return
   }
@@ -36,10 +36,6 @@ export default function Motion(){
     copy.style.visibility=p?'visible':'hidden'
     copy.style.transform='translate3d('+(x+(endX-x)*p)+'px,'+(y+(endY-y)*p)+'px,0) scale('+(1+(k-1)*p)+')'
    })
-   if(work?.classList.contains('pinned')){
-    const progress=Math.min(1,Math.max(0,(header.offsetHeight-work.getBoundingClientRect().top)/(.85*innerHeight)))
-    track.style.transform='translate3d('+(-progress*100)+'%,0,0)'
-   }
   }
   function measure(){
    if(!main.isConnected)return
@@ -56,10 +52,6 @@ export default function Motion(){
     word.endY=header.offsetHeight/2+(i?0:-size)
     word.k=size/font
    })
-   if(!work){scroll();return}
-   work.classList.toggle('pinned',!reduce.matches&&innerWidth>800&&innerHeight>600)
-   if(track.offsetHeight>innerHeight-header.offsetHeight+2)work.classList.remove("pinned")
-   if(!work.classList.contains('pinned'))track.style.transform=''
    scroll()
   }
   const controls=new AbortController(),opts={signal:controls.signal}
@@ -75,12 +67,6 @@ export default function Motion(){
   }),{threshold:.15})
   main.querySelectorAll('.project video').forEach(v=>observer.observe(v))
   let lenis:Lenis|undefined
-  track?.addEventListener('focusin',e=>{
-   if(!work.classList.contains('pinned')||!(e.target as Element).matches(':focus-visible'))return
-   const y=work.offsetTop-header.offsetHeight+((e.target as Element).closest('.shop')?.85*innerHeight:0)
-   if(lenis)lenis.scrollTo(y,{immediate:true})
-   else scrollTo(0,y)
-  },opts)
   gsap.registerPlugin(ScrollTrigger,SplitText)
   const media=gsap.matchMedia()
   media.add('(prefers-reduced-motion: no-preference)',()=>{

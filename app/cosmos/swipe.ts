@@ -1,3 +1,5 @@
+import {stops} from './content'
+
 export function reveal(layer:HTMLElement,progress:number,direction:number){
  const edge=100*(1-progress)
  const slope=5*Math.sin(progress*Math.PI)
@@ -11,7 +13,7 @@ export function reveal(layer:HTMLElement,progress:number,direction:number){
 export function bindSwipe(main:HTMLElement,signal:AbortSignal,index:number,
  preview:(index:number)=>HTMLElement|null,commit:(index:number)=>void){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const neighbor=(dir:number)=>(index+dir+5)%5
+ const neighbor=(dir:number)=>(index+dir+stops.length)%stops.length
  let gesture:{id:number,x:number,y:number,last:number,time:number,velocity:number}|undefined
  let direction=0,progress=0,settling=false,blockClick=false
  let layer:HTMLElement|undefined
@@ -89,7 +91,7 @@ export function bindSwipe(main:HTMLElement,signal:AbortSignal,index:number,
  signal.addEventListener('abort',reset,{once:true})
  if(!reduced.matches){
   for(const dir of [-1,1]){
-   const src=['','/deal.webp','/cosmos-cover.jpg','',''][neighbor(dir)]
+   const src=['','/deal.webp','/shop.webp','/cosmos-cover.jpg','',''][neighbor(dir)]
    if(src){const img=new Image();img.src=src}
   }
  }

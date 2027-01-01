@@ -11,3 +11,6 @@ export const pieces=[
  ['You Are the Cosmos','Book','gargantua','https://amzn.in/d/00uj0SPd']
 ]
 
+
+export const stops=['about','work','basketly','book','tools','contact']
+export const contentsIndex=(position:number)=>position>1?position-1:position
