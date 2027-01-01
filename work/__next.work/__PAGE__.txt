@@ -1,33 +1,27 @@
-1:"$Sreact.fragment"
-2:"/_next/static/chunks/12zzghlqdi8c5.js"
-3:I[39756,["$2"],"default"]
-4:I[37457,["$2"],"default"]
-b:"/_next/static/chunks/0-qw-olgiya5z.js"
-c:I[2508,["$2","$b"],"default"]
-12:"ViewportBoundary"
-13:I[97367,["$2"],"$12"]
-14:"MetadataBoundary"
-15:I[97367,["$2"],"$14"]
-16:"$Sreact.suspense"
-17:I[27201,["$2"],"IconMark"]
-:HL["/_next/static/chunks/0xexocjlyykmo.css","style"]
-6:X
-9:X
-9:C
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"top","className":"cosmos","style":{"--headline":"'anton', 'anton Fallback'"},"children":[["$","$Lc",null,{}],["$","header",null,{"className":"bar","children":[["$","a",null,{"className":"crest","href":"/","aria-label":"Satish Kalivarapu home","children":["$","svg",null,{"viewBox":"0 0 86 46","aria-hidden":"true","fill":"currentColor","children":[["$","path",null,{"d":"M46 3H21C5 3 0 26 17 26H29C33 26 32 33 27 33H5L1 43H27C45 43 49 19 32 19H20C16 19 17 13 22 13H42Z"}],["$","path",null,{"fill":"#ff5a1f","d":"M49 3H60L56 19 73 3H86L64 24 78 43H64L54 28 50 43H39Z"}]]}]}],["$","nav",null,{"children":[["$","a",null,{"className":"index-link","href":"/#contents","children":"Index"}],["$","a",null,{"href":"/about.html","children":"About"}],["$","a",null,{"href":"/work.html","children":"Work"}],["$","a",null,{"href":"/book.html","children":"Book"}]]}],["$","a",null,{"className":"talk","href":"/contact.html","children":"Get in touch ↗"}]]}],[["$","h1",null,{"className":"sr-title","children":["Selected work"," — Satish Kalivarapu"]}],false,["$","section",null,{"id":"work","aria-label":"Selected work","children":["$","div",null,{"className":"window","children":["$","div",null,{"className":"track","children":[["$","a","deal",{"className":"project deal","href":"https://trunego.onrender.com/","children":[["$","div",null,{"children":[["$","small",null,{"children":["02 / Selected work   ",1," of 2"]}],["$","h2",null,{"children":"TruNego"}],["$","small",null,{"children":"AI negotiation"}],["$","p",null,{"children":"What happens when two AI agents have to agree on a deal? I built TruNego to explore how they negotiate and make decisions."}],["$","small",null,{"className":"stack","children":"Python · FastAPI · LangGraph"}],["$","strong",null,{"children":["Visit ","TruNego"," ↗"]}]]}],["$","video",null,{"muted":true,"playsInline":true,"loop":true,"preload":"none","poster":"/deal.webp","src":"/deal.mp4","aria-label":"TruNego website preview"}]]}],["$","a","shop",{"className":"project shop","href":"https://basketly-mobile.vercel.app/","children":[["$","div",null,{"children":[["$","small",null,{"children":["02 / Selected work   ",2," of 2"]}],["$","h2",null,{"children":"Basketly"}],["$","small",null,{"children":"Grocery website"}],["$","p",null,{"children":"How do you make a grocery run fit on a phone? I built Basketly so shoppers in Bhimavaram can browse categories, search for groceries and put together a basket."}],["$","small",null,{"className":"stack","children":"Next.js · TypeScript · Supabase"}],["$","strong",null,{"children":["Visit ","Basketly"," ↗"]}]]}],["$","video",null,{"muted":true,"playsInline":true,"loop":true,"preload":"none","poster":"/shop.webp","src":"/shop.mp4","aria-label":"Basketly website preview"}]]}]]}]}]}],false,false,false,["$","div",null,{"className":"turn","children":[["$","a",null,{"href":"/#contents","children":"← Contents"}],"$Ld"]}]]]}],["$Le","$Lf"],"$L10"]}],"p":"$@11","v":null,"s":"$6"}}]]
-7:[["children",{"s":"work","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"className":"bOPxgG_className _441rTW_variable","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Selected work — Satish Kalivarapu"}],["$","meta","1",{"name":"description","content":"Satish Kalivarapu is an AI and machine learning student at SRKR Engineering College and author of You Are the Cosmos."}],["$","link","2",{"rel":"icon","href":"/icon.svg?icon.039rov0kf2_tx.svg","sizes":"any","type":"image/svg+xml"}],["$","$L17","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$6"}},"u":"$@19","b":"bVz6tIu9i2kUI_yLLmAq3"}
-1a:I[97367,["$2"],"OutletBoundary"]
-:HL["/_next/static/chunks/39ytsfl02d3qx.css","style"]
-d:["$","a",null,{"href":"/book.html","children":["Next / ","My book"," ↗"]}]
-e:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/39ytsfl02d3qx.css","precedence":"next"}]
-f:["$","script","script-0",{"src":"/_next/static/chunks/0-qw-olgiya5z.js","async":true}]
-10:["$","$L1a",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]
-6:300
-1b:null
-19:true
-6:C
-8:"$undefined"
-5:"$undefined"
-18:"$undefined"
-11:"$undefined"
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/12zzghlqdi8c5.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/_next/static/chunks/0-qw-olgiya5z.js"
+b:I[2508,["$3","$a"],"default"]
+c:I[97367,["$3"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3"],"$12"]
+14:I[27201,["$3"],"IconMark"]
+:HL["/_next/static/chunks/3vhxonzlurwnr.css","style"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"id":"top","className":"cosmos","style":{"--headline":"'anton', 'anton Fallback'"},"children":[["$","$Lb",null,{}],["$","header",null,{"className":"bar","children":[["$","a",null,{"className":"crest","href":"/","aria-label":"Satish Kalivarapu home","children":["$","svg",null,{"viewBox":"0 0 86 46","aria-hidden":"true","fill":"currentColor","children":[["$","path",null,{"d":"M46 3H21C5 3 0 26 17 26H29C33 26 32 33 27 33H5L1 43H27C45 43 49 19 32 19H20C16 19 17 13 22 13H42Z"}],["$","path",null,{"fill":"#ff5a1f","d":"M49 3H60L56 19 73 3H86L64 24 78 43H64L54 28 50 43H39Z"}]]}]}],["$","nav",null,{"children":[["$","a",null,{"className":"index-link","href":"/#contents","children":"Index"}],["$","a",null,{"href":"/about.html","children":"About"}],["$","a",null,{"href":"/work.html","children":"Work"}],["$","a",null,{"href":"/book.html","children":"Book"}]]}],["$","a",null,{"className":"talk","href":"/contact.html","children":"Get in touch ↗"}]]}],[["$","h1",null,{"className":"sr-title","children":["Selected work"," — Satish Kalivarapu"]}],false,["$","section",null,{"id":"work","aria-label":"Selected work","children":["$","div",null,{"className":"window","children":["$","div",null,{"className":"track","children":[["$","a","deal",{"className":"project deal","href":"https://trunego.onrender.com/","children":[["$","div",null,{"children":[["$","small",null,{"children":["02 / Selected work   ",1," of 2"]}],["$","h2",null,{"children":"TruNego"}],["$","small",null,{"children":"AI negotiation"}],["$","p",null,{"children":"What happens when two AI agents have to agree on a deal? I built TruNego to explore how they negotiate and make decisions."}],["$","small",null,{"className":"stack","children":"Python · FastAPI · LangGraph"}],["$","strong",null,{"children":["Visit ","TruNego"," ↗"]}]]}],["$","video",null,{"muted":true,"playsInline":true,"loop":true,"preload":"none","poster":"/deal.webp","src":"/deal.mp4","aria-label":"TruNego website preview"}]]}],["$","a","shop",{"className":"project shop","href":"https://basketly-mobile.vercel.app/","children":[["$","div",null,{"children":[["$","small",null,{"children":["02 / Selected work   ",2," of 2"]}],["$","h2",null,{"children":"Basketly"}],["$","small",null,{"children":"Grocery website"}],["$","p",null,{"children":"How do you make a grocery run fit on a phone? I built Basketly so shoppers in Bhimavaram can browse categories, search for groceries and put together a basket."}],["$","small",null,{"className":"stack","children":"Next.js · TypeScript · Supabase"}],["$","strong",null,{"children":["Visit ","Basketly"," ↗"]}]]}],["$","video",null,{"muted":true,"playsInline":true,"loop":true,"preload":"none","poster":"/shop.webp","src":"/shop.mp4","aria-label":"Basketly website preview"}]]}]]}]}]}],false,false,false,["$","div",null,{"className":"turn","children":[["$","a",null,{"href":"/#contents","children":"← Contents"}],["$","a",null,{"href":"/book.html","children":["Next / ","My book"," ↗"]}]]}]]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3vhxonzlurwnr.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0-qw-olgiya5z.js","async":true}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$8"}}]]
+1:[["children",{"s":"work","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Selected work — Satish Kalivarapu"}],["$","meta","1",{"name":"description","content":"Satish Kalivarapu is an AI and machine learning student at SRKR Engineering College and author of You Are the Cosmos."}],["$","link","2",{"rel":"icon","href":"/icon.svg?icon.039rov0kf2_tx.svg","sizes":"any","type":"image/svg+xml"}],["$","$L14","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$8"}},"u":"$@16","b":"d_caHFz5JhO6aCq_XpDPl"}
+e:null
+16:true
+8:300
+8:C
+6:"$undefined"
+15:"$undefined"
+f:"$undefined"

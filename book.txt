@@ -1,29 +1,111 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/12zzghlqdi8c5.js"
-3:I[39756,["$2"],"default"]
-4:I[37457,["$2"],"default"]
-8:"/_next/static/chunks/0-qw-olgiya5z.js"
-9:I[2508,["$2","$8"],"default"]
-a:I[97367,["$2"],"OutletBoundary"]
-b:"$Sreact.suspense"
-d:"ViewportBoundary"
-e:I[97367,["$2"],"$d"]
-10:"MetadataBoundary"
-11:I[97367,["$2"],"$10"]
-13:I[68027,["$2"],"default",1]
+a:"/_next/static/chunks/12zzghlqdi8c5.js"
+b:I[68027,["$a"],"default",1]
 :HL["/_next/static/chunks/0xexocjlyykmo.css","style"]
 :HL["/_next/static/media/anton_latin_400_normal-s.p.02ovhkdek442r.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/instrument_serif_latin_400_italic-s.p.20ms_tk9_ox4i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/instrument_serif_latin_400_normal-s.p.38vth-w3p89nj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/inter_tight_latin_wght_normal-s.p.0adp4xpjpx3qy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/39ytsfl02d3qx.css","style"]
-:HL["/cosmos-cover.jpg","image"]
+:HL["/_next/static/chunks/3vhxonzlurwnr.css","style"]
+2:Tb2e,
+(()=>{
+ const ids=['about','work','book','tools','contact']
+ const root=document.documentElement
+ const chapter=url=>ids.indexOf(new URL(url).pathname.slice(1).replace(/\.html$/,''))
+ const home=url=>['/','/index.html','/cosmos.html'].includes(new URL(url).pathname)
+ const select=i=>{
+  if(i>=0)root.dataset.sample=String(i)
+ }
+ const current=chapter(location.href)
+ let frozen=false
+ function remember(i){
+  select(i)
+  try{sessionStorage.setItem('last-page',String(i))}catch{}
+ }
+ if(current>=0)remember(current)
+ else if(location.hash==='#contents'){
+  try{select(Number(sessionStorage.getItem('last-page')))}catch{}
+ }
+ function pick(e){
+  if(frozen)return
+  const a=e.target.closest?.('.directory a')
+  if(a)select(chapter(a.href))
+ }
+ document.addEventListener('pointerover',pick)
+ document.addEventListener('focusin',pick)
+ document.addEventListener('pointerdown',pick)
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('.directory a')
+  if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  remember(chapter(a.href))
+  root.dataset.locked=''
+ })
+ function transition(event,other,leaving){
+  if(!other)return
+  const peer=chapter(other)
+  const index=home(location.href)
+  if(index?peer<0:!home(other))return
+  const returning=leaving?!index:index
+  const target=index?location.href:other
+  const plate=document.querySelector('.plate')
+  if(new URL(target).hash!=='#contents'){
+   // A manually scrolled index has no fragment. Carry its origin across reloads.
+   try{
+    if(index&&leaving){
+     const bounds=plate.getBoundingClientRect()
+     const inView=bounds.top<innerHeight*.85&&bounds.bottom>0
+     if(inView)sessionStorage.setItem('preview-origin',other)
+     else sessionStorage.removeItem('preview-origin')
+     if(!inView)return
+    }else if(sessionStorage.getItem('preview-origin')!==(index?other:location.href))return
+    if(returning&&leaving&&event.activation?.navigationType!=='traverse')return
+    if(returning&&!leaving&&window.navigation?.activation?.navigationType!=='traverse')return
+   }catch{return}
+  }
+  const i=index?peer:current
+  if(i<0)return
+  if(index)select(i)
+  const vt=event.viewTransition
+  if(!vt||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  frozen=true
+  root.dataset.locked=''
+  root.dataset.trip=returning?'close':'open'
+  root.dataset.chapter=String(i)
+  const reset=()=>{
+   frozen=false
+   delete root.dataset.trip
+   delete root.dataset.chapter
+   delete root.dataset.locked
+  }
+  if(leaving)window.addEventListener('pageshow',reset,{once:true})
+  vt.finished.then(reset,reset)
+ }
+ window.addEventListener('pageswap',e=>transition(e,e.activation?.entry?.url,true))
+ window.addEventListener('pagereveal',e=>transition(e,window.navigation?.activation?.from?.url,false))
+ window.addEventListener('pageshow',()=>{if(!frozen)delete root.dataset.locked})
+})()
 6:X
-7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"top","className":"cosmos","style":{"--headline":"'anton', 'anton Fallback'"},"children":[["$","$L9",null,{}],["$","header",null,{"className":"bar","children":[["$","a",null,{"className":"crest","href":"/","aria-label":"Satish Kalivarapu home","children":["$","svg",null,{"viewBox":"0 0 86 46","aria-hidden":"true","fill":"currentColor","children":[["$","path",null,{"d":"M46 3H21C5 3 0 26 17 26H29C33 26 32 33 27 33H5L1 43H27C45 43 49 19 32 19H20C16 19 17 13 22 13H42Z"}],["$","path",null,{"fill":"#ff5a1f","d":"M49 3H60L56 19 73 3H86L64 24 78 43H64L54 28 50 43H39Z"}]]}]}],["$","nav",null,{"children":[["$","a",null,{"className":"index-link","href":"/#contents","children":"Index"}],["$","a",null,{"href":"/about.html","children":"About"}],["$","a",null,{"href":"/work.html","children":"Work"}],["$","a",null,{"href":"/book.html","children":"Book"}]]}],["$","a",null,{"className":"talk","href":"/contact.html","children":"Get in touch ↗"}]]}],[["$","h1",null,{"className":"sr-title","children":["My book"," — Satish Kalivarapu"]}],false,false,["$","section",null,{"id":"book","children":[["$","a",null,{"className":"jacket","href":"https://amzn.in/d/00uj0SPd","children":["$","img",null,{"src":"/cosmos-cover.jpg","alt":"You Are the Cosmos — A Journey Through Space, by Satish"}]}],["$","div",null,{"children":[["$","small",null,{"children":"03 / Published May 2, 2025"}],["$","h2",null,{"children":["Where does consciousness fit into the ",["$","i",null,{"children":"universe?"}]]}],["$","p",null,{"children":["That question became my first book, ",["$","em",null,{"children":"You Are the Cosmos"}],"."]}],["$","a",null,{"href":"https://amzn.in/d/00uj0SPd","className":"magnet","children":"View on Amazon ↗"}]]}]]}],false,false,["$","div",null,{"className":"turn","children":[["$","a",null,{"href":"/#contents","children":"← Contents"}],["$","a",null,{"href":"/tools.html","children":["Next / ","Toolkit"," ↗"]}]]}]]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/39ytsfl02d3qx.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0-qw-olgiya5z.js","async":true,"nonce":"$undefined"}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":false,"v":null}}]]
-5:[["children",{"s":"book","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","book"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"className":"bOPxgG_className _441rTW_variable","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Le",null,{"children":"$Lf"}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":"$L12"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$13",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"bVz6tIu9i2kUI_yLLmAq3"}
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L8","p":false,"v":null}}]]
+4:[["children",{"s":"book","h":512,"d":{"r":"$L5","p":false,"v":"$6"},"c":"$Q7"}]]
+0:{"P":null,"c":["","book"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"d_caHFz5JhO6aCq_XpDPl"}
+d:I[39756,["$a"],"default"]
+e:I[37457,["$a"],"default"]
+f:"/_next/static/chunks/0-qw-olgiya5z.js"
+10:I[2508,["$a","$f"],"default"]
+11:I[97367,["$a"],"OutletBoundary"]
+12:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$a"],"$14"]
+17:"MetadataBoundary"
+18:I[97367,["$a"],"$17"]
+:HL["/cosmos-cover.jpg","image"]
+3:["$","body",null,{"className":"bOPxgG_className _441rTW_variable","children":["$","$Ld",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Le",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]
+5:["$","$1","c",{"children":[null,["$","$Ld",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Le",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+8:["$","$1","c",{"children":[["$","main",null,{"id":"top","className":"cosmos","style":{"--headline":"'anton', 'anton Fallback'"},"children":[["$","$L10",null,{}],["$","header",null,{"className":"bar","children":[["$","a",null,{"className":"crest","href":"/","aria-label":"Satish Kalivarapu home","children":["$","svg",null,{"viewBox":"0 0 86 46","aria-hidden":"true","fill":"currentColor","children":[["$","path",null,{"d":"M46 3H21C5 3 0 26 17 26H29C33 26 32 33 27 33H5L1 43H27C45 43 49 19 32 19H20C16 19 17 13 22 13H42Z"}],["$","path",null,{"fill":"#ff5a1f","d":"M49 3H60L56 19 73 3H86L64 24 78 43H64L54 28 50 43H39Z"}]]}]}],["$","nav",null,{"children":[["$","a",null,{"className":"index-link","href":"/#contents","children":"Index"}],["$","a",null,{"href":"/about.html","children":"About"}],["$","a",null,{"href":"/work.html","children":"Work"}],["$","a",null,{"href":"/book.html","children":"Book"}]]}],["$","a",null,{"className":"talk","href":"/contact.html","children":"Get in touch ↗"}]]}],[["$","h1",null,{"className":"sr-title","children":["My book"," — Satish Kalivarapu"]}],false,false,["$","section",null,{"id":"book","children":[["$","a",null,{"className":"jacket","href":"https://amzn.in/d/00uj0SPd","children":["$","img",null,{"src":"/cosmos-cover.jpg","alt":"You Are the Cosmos — A Journey Through Space, by Satish"}]}],["$","div",null,{"children":[["$","small",null,{"children":"03 / Published May 2, 2025"}],["$","h2",null,{"children":["Where does consciousness fit into the ",["$","i",null,{"children":"universe?"}]]}],["$","p",null,{"children":["That question became my first book, ",["$","em",null,{"children":"You Are the Cosmos"}],"."]}],["$","a",null,{"href":"https://amzn.in/d/00uj0SPd","className":"magnet","children":"View on Amazon ↗"}]]}]]}],false,false,["$","div",null,{"className":"turn","children":[["$","a",null,{"href":"/#contents","children":"← Contents"}],["$","a",null,{"href":"/tools.html","children":["Next / ","Toolkit"," ↗"]}]]}]]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3vhxonzlurwnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0-qw-olgiya5z.js","async":true,"nonce":"$undefined"}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}]
+9:["$","$1","h",{"children":[null,["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L19"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+c:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 6:C
-f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-14:I[27201,["$2"],"IconMark"]
-c:null
-12:[["$","title","0",{"children":"You Are the Cosmos — Satish Kalivarapu"}],["$","meta","1",{"name":"description","content":"Satish Kalivarapu is an AI and machine learning student at SRKR Engineering College and author of You Are the Cosmos."}],["$","link","2",{"rel":"icon","href":"/icon.svg?icon.039rov0kf2_tx.svg","sizes":"any","type":"image/svg+xml"}],["$","$L14","3",{}]]
+16:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1a:I[27201,["$a"],"IconMark"]
+13:null
+19:[["$","title","0",{"children":"You Are the Cosmos — Satish Kalivarapu"}],["$","meta","1",{"name":"description","content":"Satish Kalivarapu is an AI and machine learning student at SRKR Engineering College and author of You Are the Cosmos."}],["$","link","2",{"rel":"icon","href":"/icon.svg?icon.039rov0kf2_tx.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","3",{}]]
