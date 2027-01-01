@@ -36,6 +36,20 @@ export const chapterScript = `
   if(!other)return
   const peer=chapter(other)
   const index=home(location.href)
+  if(current>=0&&peer>=0&&current!==peer){
+   const vt=event.viewTransition
+   if(!vt||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+   const from=leaving?current:peer
+   const to=leaving?peer:current
+   // Contact loops back to About via Next. History retraces that path.
+   const wrap=Math.abs(to-from)===ids.length-1
+   const forward=wrap?to<from:to>from
+   root.dataset.turn=forward?'forward':'back'
+   const clear=()=>delete root.dataset.turn
+   if(leaving)window.addEventListener('pageshow',clear,{once:true})
+   vt.finished.then(clear,clear)
+   return
+  }
   if(index?peer<0:!home(other))return
   const returning=leaving?!index:index
   const target=index?location.href:other
@@ -77,4 +91,5 @@ export const chapterScript = `
  window.addEventListener('pageshow',()=>{if(!frozen)delete root.dataset.locked})
 })()
 `
+
 
