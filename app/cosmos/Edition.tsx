@@ -25,7 +25,10 @@ export default function Edition({page='home'}:{page?:string}){
   <section id="contents" aria-label="Portfolio index">
    <div className="plate" aria-hidden="true">
     <div className="sample sample0">I DO<br/><i>everything.</i></div>
-    <div className="sample sample1"><video muted playsInline loop preload="none" poster="/deal.webp" src="/deal.mp4"/></div>
+    <div className="sample sample1">
+     <div className="reel negotiation"><video muted playsInline loop preload="none" poster="/deal.webp" src="/deal.mp4"/><small>01 / TruNego</small></div>
+     <div className="reel grocery"><video muted playsInline loop preload="none" poster="/shop.webp" src="/shop.mp4"/><small>02 / Basketly</small></div>
+    </div>
     <div className="sample sample2"><img src="/cosmos-cover.jpg" loading="lazy" alt=""/></div>
     <div className="sample sample3"><img src="/proof2.webp" loading="lazy" alt=""/></div>
     <div className="sample sample4">Let’s<br/><i>talk.</i></div>
@@ -36,3 +39,4 @@ export default function Edition({page='home'}:{page?:string}){
   </section></Deck>
  </main>
 }
+

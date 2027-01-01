@@ -174,7 +174,9 @@ html[data-locked] .sample{transition:none}
  html[data-trip] .bar{view-transition-name:bar}
  html[data-trip] :is(.plate,#about,.work-page .window,#book,#tools,#contact){view-transition-name:spread}
  html[data-chapter="0"] :is(.sample0,#about h2),
- html[data-chapter="1"] :is(.sample1 video,.project video),
+ html[data-chapter="1"] .project video,
+ html[data-chapter="1"]:not([data-project="basketly"]) .negotiation video,
+ html[data-chapter="1"][data-project="basketly"] .grocery video,
  html[data-chapter="2"] :is(.sample2 img,.jacket),
  html[data-chapter="4"] :is(.sample4,.closing){view-transition-name:detail}
  html[data-trip] .directory{view-transition-name:directory}
@@ -255,3 +257,21 @@ html[data-sample="1"] .sample1 video,html[data-locked] .sample1 video{transform:
 
 
 .cosmos:has(>.sheet:not(.swipe-preview)>:is(#about,#tools,#contact)) .swipe-note{color:#07070a}
+
+.reel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:initial}
+.reel small{position:absolute;bottom:5%;left:5%;color:var(--white)}
+.grocery{background:radial-gradient(ellipse at 50% 48%,#285138,#0a1b14 86%);clip-path:polygon(100% 0,115% 0,115% 100%,115% 100%);transition:clip-path .72s cubic-bezier(.6,0,.2,1)}
+.grocery video{width:auto;height:80%;border-radius:1.25vw}
+html[data-project="basketly"] .grocery{clip-path:polygon(-15% 0,100% 0,100% 100%,0 100%)}
+html[data-locked] .grocery{transition:none}
+@media(max-width:800px){
+ .reel small{font-size:9px;left:2%;bottom:3%;background:#07070add;padding:3px 5px}
+ .grocery video{height:93%}
+}
+@media(prefers-reduced-motion:reduce){
+ .sample1 .reel{width:50%;clip-path:none}
+ .sample1 .grocery{left:50%}
+ .sample1 .negotiation video{width:94%;height:auto}
+}
+.reel{grid-template:100% / 100%}.reel video{min-width:0;min-height:0;max-width:96%;object-fit:contain}.reel small{z-index:1}
+.reel{isolation:isolate}

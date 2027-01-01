@@ -101,15 +101,37 @@ export default function Motion(){
    }
    return ()=>{controller.abort();lenis?.destroy();lenis=undefined;split?.revert()}
   })
-  const sample=main.querySelector<HTMLVideoElement>('.sample1 video')
+  const sample=find('.sample1')
   if(sample){
+   const root=document.documentElement
+   const clips=sample.querySelectorAll('video')
+   let timer=0,visible=false,running=false
+   const show=(shop:boolean)=>{
+    root.dataset.project=shop?'basketly':'work'
+    clips.forEach((video,i)=>{
+     if(!running||i!==Number(shop))video.pause()
+     else video.play().catch(()=>{})
+    })
+   }
    const sync=()=>{
-    if(document.documentElement.dataset.sample==='1'&&!reduce.matches)sample.play().catch(()=>{})
-    else sample.pause()
+    const chosen=root.dataset.sample==='1'
+    const play=chosen&&visible&&!document.hidden&&!reduce.matches&&!root.hasAttribute('data-locked')
+    if(!chosen)delete root.dataset.project
+    if(play===running)return
+    running=play
+    window.clearInterval(timer)
+    if(!play){clips.forEach(v=>v.pause());return}
+    show(root.dataset.project==='basketly')
+    timer=window.setInterval(()=>show(root.dataset.project!=='basketly'),3200)
    }
    const watch=new MutationObserver(sync)
-   watch.observe(document.documentElement,{attributes:true,attributeFilter:['data-sample']})
-   controls.signal.addEventListener('abort',()=>watch.disconnect())
+   watch.observe(root,{attributes:true,attributeFilter:['data-sample','data-locked']})
+   const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
+   visibility.observe(sample)
+   controls.signal.addEventListener('abort',()=>{
+    window.clearInterval(timer);watch.disconnect();visibility.disconnect();clips.forEach(v=>v.pause())
+   })
+   document.addEventListener('visibilitychange',sync,opts)
    reduce.addEventListener('change',sync,opts)
    sync()
   }
@@ -125,6 +147,7 @@ export default function Motion(){
  },[])
  return <div className="intro-ring" hidden aria-hidden="true"><span>0</span></div>
 }
+
 
 
 

@@ -106,6 +106,7 @@ export default function Deck({initial,children}:{initial:number,children:React.R
     if(!document.startViewTransition){swap();return}
     const chapter=contentsIndex(active<0?index:active)
     if(contents||fromIndex){
+     if(chapter===1)root.dataset.project=ids[active<0?index:active]
      root.dataset.sample=String(chapter)
      root.dataset.chapter=String(chapter)
      root.dataset.locked=''
@@ -145,7 +146,9 @@ export default function Deck({initial,children}:{initial:number,children:React.R
    if(index<0&&!['/','/index.html','/cosmos.html'].includes(url.pathname))return
    event.preventDefault()
    if(main.classList.contains('navigating')||main.classList.contains('swiping'))return
-   navigate(index,true,url.hash==='#contents',!!link.closest('.directory'))
+   const directory=!!link.closest('.directory')
+   const openShop=directory&&index===1&&root.dataset.project==='basketly'&&!reduced.matches
+   navigate(openShop?ids.indexOf('basketly'):index,true,url.hash==='#contents',directory)
   },{signal:controls.signal})
   window.addEventListener('popstate',()=>{
    cancelAnimationFrame(frame)
@@ -165,5 +168,6 @@ export default function Deck({initial,children}:{initial:number,children:React.R
    </div>)}
  </>
 }
+
 
 
