@@ -34,9 +34,9 @@ export default function Portfolio(){
  return <main className="edition">
   <section id="top" className={(night?'ridge dusk':'ridge')+(dragging?' adjusting':'')} style={{'--night':light} as React.CSSProperties}>
    <img className="terrain" src="/meadow-3840.webp" srcSet="/meadow-1920.webp 1920w, /meadow-3840.webp 3840w" sizes="max(100vw, 178vh)" fetchPriority="high" alt=""/>
-   <canvas className="terrain wind" aria-hidden="true"/><canvas className="meadow" aria-hidden="true"/><div className="sunlight"/><div className="sky"/><div className="afterglow"/><canvas className="lighting" aria-hidden="true"/>
+   <video className="terrain footage" muted loop playsInline preload="none" aria-hidden="true"/><canvas className="meadow" aria-hidden="true"/><div className="sunlight"/><div className="sky"/><div className="afterglow"/><canvas className="lighting" aria-hidden="true"/>
    <header><img src="/icon.svg" width="32" height="32" alt=""/><a className="dock" href="#top" aria-label="Back to top"><b>Satish</b> <i>Kalivarapu</i></a>
-    <button onClick={()=>profile.current?.showModal()}>About me</button><a href="#work">Work ↓</a><a href={linked}>Contact ↗</a>
+    <button onClick={()=>profile.current?.showModal()}>About me</button><a href="#work">Work ↓</a><a href="#contact">Contact ↓</a>
    </header>
    <h1><b>Satish</b> <i>Kalivarapu</i></h1>
    <button className="celestial" aria-label={night?'Switch to daylight':'Switch to moonlight'}
@@ -81,7 +81,15 @@ export default function Portfolio(){
     <small>0{i+1} &nbsp; / &nbsp; {type}</small><strong>{name} ↗</strong>
    </a>)}</div>
   </section>
-  <footer><a href="#top">Satish Kalivarapu ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer><dialog ref={profile} data-lenis-prevent="" className="profile" aria-label="About Satish">
+  <section className="beyond">
+   <div><small>Beyond code</small><h2>Life off <i>screen.</i></h2></div>
+   <div><p>Where does consciousness fit into the universe? That question became my book, <em>You Are the Cosmos</em>. Away from my desk, I make time for fitness.</p>
+   <button onClick={()=>{turn(0);profile.current?.showModal()}}>Read my story ↗</button></div>
+  </section>
+  <section id="contact"><small>Internships, hackathons &amp; collaborations</small>
+   <a href={linked}>Let’s <i>talk.</i> <span>↗</span></a>
+  </section>
+  <footer><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer><dialog ref={profile} data-lenis-prevent="" className="profile" aria-label="About Satish">
    <button className="dismiss" onClick={()=>profile.current?.close()}>Close ×</button>
    <aside>
     <span>Satish Kalivarapu &nbsp; / &nbsp; Personal notes</span>
@@ -101,6 +109,7 @@ export default function Portfolio(){
     <div className="signoff"><a href={linked}>LinkedIn ↗</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><button onClick={()=>turn((page+1)%3)}>{page===2?'First page':'Next page'} →</button></div>
    </article>
   </dialog></main>}
+
 
 
 
