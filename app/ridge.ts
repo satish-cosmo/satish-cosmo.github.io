@@ -1,3 +1,4 @@
+import {meadowCamera} from './meadow'
 export function animateRidge(root:HTMLElement){
  const title=root.querySelector('h1')!
  const header=root.querySelector('header')!
@@ -29,13 +30,14 @@ export function animateRidge(root:HTMLElement){
  document.fonts.ready.then(()=>{if(root.isConnected)measure()})
  window.addEventListener('resize',measure)
  window.addEventListener('scroll',scroll,{passive:true})
+ const camera=meadowCamera(root)
  const field=root.querySelector<HTMLCanvasElement>('.meadow')!
  const ctx=field.getContext('2d')!
  const toggle=root.querySelector<HTMLButtonElement>('.playback')!
  let seed=2029
  const random=()=>((seed=seed*16807%2147483647)/2147483647)
  const stems=Array.from({length:2600},()=>({
-  x:random(),z:random(),height:.045+random()*.089,bend:.19+random()*.49,
+  velocity:0,angle:0,x:random(),z:random(),height:.045+random()*.089,bend:.19+random()*.49,
   phase:random()*6.28,gold:random(),head:random()<.23
  })).sort((a,b)=>a.z-b.z)
  const flies=Array.from({length:62},()=>[random(),random(),random()*6.28,random()])
@@ -45,7 +47,10 @@ export function animateRidge(root:HTMLElement){
   if(!visible||paused||motion.matches||document.hidden)return
   frame=requestAnimationFrame(render)
   if(now-last<32)return
-  time+=Math.min(50,now-last)*.001;last=now
+  const dt=Math.min(50,now-last)*.001;last=now;time+=dt
+  const pan=.009*Math.sin(time*.126)+.002*Math.sin(time*.29)
+  const push=.059-.027*Math.cos(time*.153)
+  camera?.draw(time,pan,push)
   const w=field.clientWidth,h=field.clientHeight,d=Math.min(2,devicePixelRatio)
   if(field.width!==Math.round(w*d)||field.height!==Math.round(h*d)){
    field.width=Math.round(w*d);field.height=Math.round(h*d)
@@ -55,11 +60,18 @@ export function animateRidge(root:HTMLElement){
   const count=Math.min(stems.length,Math.floor(w*1.55))
   for(let n=0;n<count;n++){
    const s=stems[Math.floor(n*stems.length/count)]
-   const x=s.x*(w+depth*.1),y=h*(.63+s.z*.52)
-   const len=depth*s.height*(.75+s.z*.56)
-   const gust=.105*sin(time*1.8+x*.009+s.z*3)+.065*sin(time*2.9+x*.021)+.038*cos(s.phase+time*3)
-   const bend=len*(s.bend+gust)
-   const tip=x-bend,top=y-len+.25*bend
+   const z=.48+.78*s.z
+   const zoom=1/(1-push*z)
+   const x=(s.x*(w+depth*.1)-w*.5+pan*w*z)*zoom+w*.5,y=(h*(.63+s.z*.52)+depth*.04)*zoom-depth*.04
+   const len=zoom*depth*s.height*(.75+s.z*.56)
+   const u=.61+(x/w-.61)*Math.min(1,w/depth*9/16)
+   const q=12*u+1.45*time+s.z*.85
+   const load=.54*sin(q)+.29*sin(1.72*q+.76*time)+.17*sin(3.7*q-.8*time)
+   const stiffness=46+39*s.gold
+   s.velocity+=dt*(stiffness*(.225*load+.038*sin(s.phase+time*4)-s.angle)-8*s.velocity)
+   s.angle+=dt*s.velocity
+   const bend=len*(s.bend+s.angle)
+   const tip=x-bend,top=y-len+.44*bend*bend/len
    ctx.lineWidth=.45+s.z*.75
    ctx.strokeStyle=s.gold>.62?'rgba(255,206,122,.65)':s.gold>.33?'rgba(178,112,39,.53)':'rgba(68,44,18,.68)'
    ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-bend*.26,y-len*.83,tip,top);ctx.stroke()
@@ -101,7 +113,7 @@ export function animateRidge(root:HTMLElement){
  document.addEventListener('visibilitychange',playback)
  playback()
  return ()=>{
-  observer.disconnect();cancelAnimationFrame(frame)
+  observer.disconnect();cancelAnimationFrame(frame);camera?.destroy()
   toggle.removeEventListener('click',pause)
   motion.removeEventListener('change',playback)
   document.removeEventListener('visibilitychange',playback)
@@ -109,4 +121,5 @@ export function animateRidge(root:HTMLElement){
   window.removeEventListener('scroll',scroll)
  }
 }
+
 
