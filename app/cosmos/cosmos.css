@@ -141,12 +141,6 @@ body:has(.cosmos){margin:0;background:#07070a}
 .sample img{max-width:86%;max-height:80%;transform:rotate(-7deg);box-shadow:0 12px 35px #0006}
 .sample0 i{font-size:1.15em}
 .sample0{opacity:1;transform:none}
-#contents:has(.directory a:is(:hover,:focus-visible)) .sample0{opacity:0}
-#contents:has(.directory a:nth-of-type(1):is(:hover,:focus-visible)) .sample0,
-#contents:has(.directory a:nth-of-type(2):is(:hover,:focus-visible)) .sample1,
-#contents:has(.directory a:nth-of-type(3):is(:hover,:focus-visible)) .sample2,
-#contents:has(.directory a:nth-of-type(4):is(:hover,:focus-visible)) .sample3,
-#contents:has(.directory a:nth-of-type(5):is(:hover,:focus-visible)) .sample4{opacity:1;transform:none}
 .directory>small{display:block;margin-bottom:2em;color:var(--orange)}
 .directory a{display:flex;align-items:center;gap:2vw;border-top:1px solid #ffffff47;padding:.24em 0;font:4.65vw/1.05 var(--headline);letter-spacing:-.02em}
 .directory b{margin-left:auto;font:normal .6em var(--display)}
@@ -169,8 +163,44 @@ body:has(.cosmos){margin:0;background:#07070a}
 @media(prefers-reduced-motion:no-preference){
 
 
- .cosmos>.sr-title+section,.cosmos>.sr-title+footer{animation:arrive .38s cubic-bezier(.2,.8,.2,1)}
+ html:not([data-trip]) .cosmos>.sr-title+section,html:not([data-trip]) .cosmos>.sr-title+footer{animation:arrive .38s cubic-bezier(.2,.8,.2,1)}
  @keyframes arrive{from{opacity:0;transform:translateY(22px)}}
 }
 @media(min-width:801px){.cosmos #book .jacket{width:min(76%,39svh)}.cosmos #book{padding-block:6svh}}
+
+
+html[data-sample] .sample{opacity:0}
+html[data-sample="0"] .sample0,html[data-sample="1"] .sample1,
+html[data-sample="2"] .sample2,html[data-sample="3"] .sample3,
+html[data-sample="4"] .sample4{opacity:1;transform:none}
+html[data-locked] .sample{transition:none}
+@media(prefers-reduced-motion:no-preference){
+ html[data-trip] .bar{view-transition-name:bar}
+ html[data-trip] :is(.plate,#about,#work .window,#book,#tools,#contact){view-transition-name:spread}
+ html[data-chapter="0"] :is(.sample0,#about h2),
+ html[data-chapter="1"] :is(.sample1 img,.deal video),
+ html[data-chapter="2"] :is(.sample2 img,.jacket),
+ html[data-chapter="4"] :is(.sample4,.closing){view-transition-name:detail}
+ html[data-trip] .directory{view-transition-name:directory}
+ html[data-trip] :is(#book>div,.deal>div,#about .bio,#contact p){view-transition-name:chapter-copy}
+ html[data-trip]::view-transition-group(chapter-copy){z-index:5}
+ html[data-trip="open"]::view-transition-new(chapter-copy){animation:arrive .34s .43s both}
+ html[data-trip="close"]::view-transition-old(chapter-copy){animation:arrive .23s reverse both}
+ html[data-trip] .jacket{rotate:none!important}
+ html[data-trip]::view-transition-group(*){animation-duration:.74s;animation-timing-function:cubic-bezier(.64,0,.2,1)}
+ html[data-trip]::view-transition-group(bar){z-index:10;animation-duration:.26s}
+ html[data-trip]::view-transition-group(spread){z-index:3;overflow:hidden}
+ html[data-trip]::view-transition-group(detail){z-index:4}
+ html[data-trip]::view-transition-group(directory){z-index:2}
+ html[data-trip]::view-transition-old(spread),html[data-trip]::view-transition-new(spread),
+ html[data-trip]::view-transition-old(detail),html[data-trip]::view-transition-new(detail){height:100%;width:100%;object-fit:cover;object-position:center top;mix-blend-mode:normal}
+ html[data-trip]::view-transition-old(detail),html[data-trip]::view-transition-new(detail){object-fit:contain;object-position:center}
+ html[data-trip]::view-transition-old(spread),html[data-trip]::view-transition-old(detail){animation:fold-out .74s both}
+ html[data-trip]::view-transition-new(spread),html[data-trip]::view-transition-new(detail){animation:fold-in .74s both}
+ html[data-trip="open"]::view-transition-old(directory){animation:depart .35s ease-in both}
+ html[data-trip="close"]::view-transition-new(directory){animation:depart .35s .32s ease-out reverse both}
+ @keyframes fold-in{0%,25%{opacity:0}70%,100%{opacity:1}}
+ @keyframes fold-out{0%,52%{opacity:1}85%,100%{opacity:0}}
+ @keyframes depart{to{opacity:0;transform:translateX(6vw)}}
+}
 
