@@ -68,3 +68,50 @@ footer{gap:5vw}
 }
 @media(max-width:355px){header{font-size:12px}.strip{font-size:12px}}
 
+header{position:sticky;top:0;z-index:10;background:var(--paper);box-shadow:0 0 0 var(--pad) var(--paper);clip-path:inset(0 -5vw 0 -5vw)}
+header:has(.flying){clip-path:none;box-shadow:5vw 0 var(--paper),-5vw 0 var(--paper)}
+section{scroll-margin-top:max(76px,10svh)}
+.mark .flying{position:fixed;top:0;left:0;transform-origin:0 0;margin:0;pointer-events:none;visibility:hidden;will-change:transform;color:var(--ink)}
+.docked .flying{visibility:visible}
+.docked>span,.docked>img{visibility:hidden}
+.mark{min-width:6vw}
+#work{padding-block:5svh 9svh}
+#work h2{font-size:clamp(52px,6.8vw,160px);margin:1.6vw 0 3vw}
+.split{position:relative;display:grid;grid-template-columns:var(--split) 1fr;height:clamp(330px,52svh,900px);background:var(--ink);isolation:isolate}
+.split div{position:relative;overflow:hidden;min-width:0}
+.split img{position:absolute;top:50%;left:50%;height:auto;box-shadow:0 22px 48px #0005}
+.deal{background:#f45020 url(/trunego.webp) center/cover;background-blend-mode:multiply}
+.deal img{width:clamp(36vw,84%,70svh);transform:translate(-50%,-50%) rotate(-5deg);border:5px solid #101011;border-radius:9px}
+.shop{background:linear-gradient(#06231159,#06231177),url(/basket1280.webp) center 43%/cover #203721}
+.shop img{height:89%;width:auto;transform:translate(-50%,-50%) rotate(7deg);border:5px solid #191916;border-radius:12%/6%}
+.split input{position:absolute;inset:0 0 0 12%;width:76%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.split input::-webkit-slider-thumb{appearance:none;width:1px}
+.handle{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:var(--paper);display:grid;place-content:center;font-size:0}
+.handle:before{content:'↔';width:58px;height:58px;display:grid;place-items:center;font-size:28px;background:var(--paper);border-radius:50%;color:var(--ink)}
+.split:focus-within .handle:before,.split:hover .handle:before{outline:3px solid var(--ink)}
+.controls{display:none}
+main:has(.flying) .controls{display:flex;justify-content:space-between;border-bottom:1px solid;padding-block:6px}
+.controls button{border:0;background:none;color:inherit;cursor:pointer;padding:10px 0;font:500 14px monospace}
+.controls button:hover{text-decoration:underline}
+.projects{grid-template-columns:1fr 1fr;gap:1em}
+.projects a:last-child{text-align:right}
+@media(max-width:760px){
+ .contact{font-size:0}.contact:after{content:'Contact ↘';font-size:13px}
+ nav{margin-left:12vw}
+ .split{height:36svh;min-height:240px}
+ .deal img{width:clamp(49vw,87%,55svh);top:47%}
+ .shop img{height:75%}
+ .handle:before{width:42px;height:42px;font-size:22px}
+ .controls button{font-size:12px}
+ .projects strong{font-size:7vw}
+ .projects small{font-size:10px}
+ #work h2{font-size:13vw;margin-block:5vw}
+}
+@media(max-width:380px){nav{margin-left:14vw;font-size:12px}.contact:after{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .split:not(:active){transition:grid-template-columns .5s cubic-bezier(.22,.68,.2,1)}
+ .split:not(:active) .handle{transition:left .5s cubic-bezier(.22,.68,.2,1)}
+ .projects a:hover strong{transform:translateY(-3px)}
+ .projects strong{transition:transform .25s}
+}
+main:not(:has(.flying)) .split :is(input,.handle){display:none}

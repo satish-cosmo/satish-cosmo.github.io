@@ -1,3 +1,5 @@
+import Masthead from './Masthead'
+import Showcase from './Showcase'
 import './edition.css'
 const credentials=[
  ['Python Developer Certification','freeCodeCamp','Oct 2026','https://www.freecodecamp.org/certification/satishcosmo/python-v9'],
@@ -13,8 +15,8 @@ const pieces=[
 ]
 export default function Portfolio(){
  return <main id="top">
-  <header>
-   <a className="mark" aria-label="Satish Kalivarapu home" href="#top">SK<img src="/icon.svg" width="21" height="21" alt=""/></a>
+  <header><Masthead/>
+   <a className="mark" aria-label="Satish Kalivarapu home" href="#top"><span>SK</span><img src="/icon.svg" width="21" height="21" alt=""/></a>
    <nav><a href="#about">About</a><a href="#work">Work</a><a href="#book">Book</a></nav>
    <a className="contact" href="#contact">Get in touch ↘</a>
   </header>
@@ -36,7 +38,7 @@ export default function Portfolio(){
    </div>
   </section>
   <section id="work"><small>02 / Projects</small><h2>Selected <i>work.</i></h2>
-   <div className="projects">{pieces.slice(0,2).map(([name,type,img,url])=><a href={url} key={name}><img loading="lazy" src={'/'+img+'.webp'} alt=""/><strong>{name} ↗</strong><small>{type}</small></a>)}</div>
+   <Showcase/><div className="projects">{pieces.slice(0,2).map(([name,type,,url])=><a href={url} key={name}><strong>{name} ↗</strong><small>{type}</small></a>)}</div>
   </section>
   <section id="book" className="spread">
    <img loading="lazy" src="/gargantua.webp" alt="Light bending around a black hole"/>
@@ -50,3 +52,4 @@ export default function Portfolio(){
   <footer><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer>
  </main>
 }
+
