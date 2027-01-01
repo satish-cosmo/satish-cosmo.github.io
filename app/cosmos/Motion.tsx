@@ -105,24 +105,39 @@ export default function Motion(){
   if(sample){
    const root=document.documentElement
    const clips=sample.querySelectorAll('video')
-   let timer=0,visible=false,running=false
+   const slides=main.querySelectorAll<HTMLElement>('.certificate-slide')
+   let timer=0,visible=false,running='',current=0
+   const certificate=(index:number)=>{
+    slides.forEach((slide,i)=>{
+     slide.classList.toggle('previous',i===current&&index!==current)
+     slide.classList.toggle('showing',i===index)
+    })
+    current=index
+   }
+   certificate(0)
    const show=(shop:boolean)=>{
     root.dataset.project=shop?'basketly':'work'
     clips.forEach((video,i)=>{
-     if(!running||i!==Number(shop))video.pause()
+     if(running!=='1'||i!==Number(shop))video.pause()
      else video.play().catch(()=>{})
     })
    }
    const sync=()=>{
-    const chosen=root.dataset.sample==='1'
-    const play=chosen&&visible&&!document.hidden&&!reduce.matches&&!root.hasAttribute('data-locked')
-    if(!chosen)delete root.dataset.project
-    if(play===running)return
-    running=play
+    const selected=root.dataset.sample
+    const canPlay=visible&&!document.hidden&&!reduce.matches&&!root.hasAttribute('data-locked')
+    const mode=canPlay&&(selected==='1'||selected==='3')?selected:''
+    if(selected!=='1')delete root.dataset.project
+    if(mode===running)return
+    running=mode
     window.clearInterval(timer)
-    if(!play){clips.forEach(v=>v.pause());return}
-    show(root.dataset.project==='basketly')
-    timer=window.setInterval(()=>show(root.dataset.project!=='basketly'),3200)
+    clips.forEach(v=>v.pause())
+    if(mode==='3'){
+     certificate(0)
+     timer=window.setInterval(()=>certificate((current+1)%slides.length),3200)
+    }else if(mode==='1'){
+     show(root.dataset.project==='basketly')
+     timer=window.setInterval(()=>show(root.dataset.project!=='basketly'),3200)
+    }
    }
    const watch=new MutationObserver(sync)
    watch.observe(root,{attributes:true,attributeFilter:['data-sample','data-locked']})
@@ -147,6 +162,7 @@ export default function Motion(){
  },[])
  return <div className="intro-ring" hidden aria-hidden="true"><span>0</span></div>
 }
+
 
 
 

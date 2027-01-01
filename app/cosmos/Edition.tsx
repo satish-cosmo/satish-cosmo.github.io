@@ -1,5 +1,5 @@
 import localFont from 'next/font/local'
-import {stops} from './content'
+import {credentials,stops} from './content'
 import Deck from './Deck'
 import './cosmos.css'
 const anton=localFont({src:'../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2'})
@@ -30,7 +30,12 @@ export default function Edition({page='home'}:{page?:string}){
      <div className="reel grocery"><video muted playsInline loop preload="none" poster="/shop.webp" src="/shop.mp4"/><small>02 / Basketly</small></div>
     </div>
     <div className="sample sample2"><img src="/cosmos-cover.jpg" loading="lazy" alt=""/></div>
-    <div className="sample sample3"><img src="/proof2.webp" loading="lazy" alt=""/></div>
+    <div className="sample sample3">
+     {credentials.map(([name],i)=><div key={name} className="certificate-slide">
+      <img src={`/proof${i}.webp`} loading="lazy" alt=""/>
+      <small>0{i+1} / {name}</small>
+     </div>)}
+    </div>
     <div className="sample sample4">Let’s<br/><i>talk.</i></div>
    </div>
    <div className="directory"><small>Portfolio / Contents</small>
@@ -39,4 +44,5 @@ export default function Edition({page='home'}:{page?:string}){
   </section></Deck>
  </main>
 }
+
 
