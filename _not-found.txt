@@ -2,7 +2,7 @@
 a:"/_next/static/chunks/12zzghlqdi8c5.js"
 b:I[68027,["$a"],"default",1]
 :HL["/_next/static/chunks/0xexocjlyykmo.css","style"]
-2:Tf33,
+2:Td90,
 (()=>{
  const ids=['about','work','book','tools','contact']
  const root=document.documentElement
@@ -11,7 +11,7 @@ b:I[68027,["$a"],"default",1]
  const select=i=>{
   if(i>=0)root.dataset.sample=String(i)
  }
- const current=chapter(location.href)
+ let current=chapter(location.href)
  let frozen=false
  function remember(i){
   select(i)
@@ -21,17 +21,6 @@ b:I[68027,["$a"],"default",1]
  else if(location.hash==='#contents'){
   try{select(Number(sessionStorage.getItem('last-page')))}catch{}
  }
- try{
-  const key='swipe-to'
-  const value=sessionStorage.getItem(key)
-  if(value){
-   sessionStorage.removeItem(key)
-   if(value===location.pathname){
-    root.dataset.swiped=''
-    window.addEventListener('pageshow',()=>setTimeout(()=>delete root.dataset.swiped,600),{once:true})
-   }
-  }
- }catch{}
  function pick(e){
   if(frozen)return
   const a=e.target.closest?.('.directory a')
@@ -48,12 +37,9 @@ b:I[68027,["$a"],"default",1]
  })
  function transition(event,other,leaving){
   if(!other)return
+  current=chapter(location.href)
   const peer=chapter(other)
   const index=home(location.href)
-  if(root.hasAttribute('data-swiped')&&(!leaving||document.querySelector('.swipe-commit'))){
-   event.viewTransition?.skipTransition()
-   return
-  }
   if(current>=0&&peer>=0&&current!==peer){
    const vt=event.viewTransition
    if(!vt||matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -111,7 +97,7 @@ b:I[68027,["$a"],"default",1]
 6:X
 7:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L8","p":false,"v":null}}]]
 4:[["children",{"s":"/_not-found","h":512,"d":{"r":"$L5","p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"rf5hUuv6bC9vQUGuOooX2"}
+0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7gkcpYpRXt1s4T3f4ztYK"}
 d:I[39756,["$a"],"default"]
 e:I[37457,["$a"],"default"]
 f:I[97367,["$a"],"OutletBoundary"]

@@ -6,8 +6,8 @@ b:I[68027,["$a"],"default",1]
 :HL["/_next/static/media/instrument_serif_latin_400_italic-s.p.20ms_tk9_ox4i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/instrument_serif_latin_400_normal-s.p.38vth-w3p89nj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/inter_tight_latin_wght_normal-s.p.0adp4xpjpx3qy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/41tj78ja-b9e8.css","style"]
-2:Tf33,
+:HL["/_next/static/chunks/26jnqsm5sulrq.css","style"]
+2:Td90,
 (()=>{
  const ids=['about','work','book','tools','contact']
  const root=document.documentElement
@@ -16,7 +16,7 @@ b:I[68027,["$a"],"default",1]
  const select=i=>{
   if(i>=0)root.dataset.sample=String(i)
  }
- const current=chapter(location.href)
+ let current=chapter(location.href)
  let frozen=false
  function remember(i){
   select(i)
@@ -26,17 +26,6 @@ b:I[68027,["$a"],"default",1]
  else if(location.hash==='#contents'){
   try{select(Number(sessionStorage.getItem('last-page')))}catch{}
  }
- try{
-  const key='swipe-to'
-  const value=sessionStorage.getItem(key)
-  if(value){
-   sessionStorage.removeItem(key)
-   if(value===location.pathname){
-    root.dataset.swiped=''
-    window.addEventListener('pageshow',()=>setTimeout(()=>delete root.dataset.swiped,600),{once:true})
-   }
-  }
- }catch{}
  function pick(e){
   if(frozen)return
   const a=e.target.closest?.('.directory a')
@@ -53,12 +42,9 @@ b:I[68027,["$a"],"default",1]
  })
  function transition(event,other,leaving){
   if(!other)return
+  current=chapter(location.href)
   const peer=chapter(other)
   const index=home(location.href)
-  if(root.hasAttribute('data-swiped')&&(!leaving||document.querySelector('.swipe-commit'))){
-   event.viewTransition?.skipTransition()
-   return
-  }
   if(current>=0&&peer>=0&&current!==peer){
    const vt=event.viewTransition
    if(!vt||matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -116,10 +102,10 @@ b:I[68027,["$a"],"default",1]
 6:X
 7:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L8","p":false,"v":null}}]]
 4:[["children",{"s":"cosmos","h":512,"d":{"r":"$L5","p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","cosmos"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"rf5hUuv6bC9vQUGuOooX2"}
+0:{"P":null,"c":["","cosmos"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7gkcpYpRXt1s4T3f4ztYK"}
 d:I[39756,["$a"],"default"]
 e:I[37457,["$a"],"default"]
-f:"/_next/static/chunks/1dhbn-k1m3tk2.js"
+f:"/_next/static/chunks/39-023xu2257b.js"
 10:I[2508,["$a","$f"],"default"]
 11:I[97367,["$a"],"OutletBoundary"]
 12:"$Sreact.suspense"
@@ -129,7 +115,7 @@ f:"/_next/static/chunks/1dhbn-k1m3tk2.js"
 18:I[97367,["$a"],"$17"]
 3:["$","body",null,{"className":"bOPxgG_className _441rTW_variable","children":["$","$Ld",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Le",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]
 5:["$","$1","c",{"children":[null,["$","$Ld",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Le",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-8:["$","$1","c",{"children":[["$","main",null,{"id":"top","className":"cosmos","style":{"--headline":"'anton', 'anton Fallback'"},"children":[["$","$L10",null,{}],["$","header",null,{"className":"bar","children":[["$","a",null,{"className":"crest","href":"/","aria-label":"Satish Kalivarapu home","children":["$","svg",null,{"viewBox":"0 0 86 46","aria-hidden":"true","fill":"currentColor","children":[["$","path",null,{"d":"M46 3H21C5 3 0 26 17 26H29C33 26 32 33 27 33H5L1 43H27C45 43 49 19 32 19H20C16 19 17 13 22 13H42Z"}],["$","path",null,{"fill":"#ff5a1f","d":"M49 3H60L56 19 73 3H86L64 24 78 43H64L54 28 50 43H39Z"}]]}]}],["$","nav",null,{"children":[["$","a",null,{"className":"index-link","href":"/#contents","children":"Index"}],["$","a",null,{"href":"/about.html","children":"About"}],["$","a",null,{"href":"/work.html","children":"Work"}],["$","a",null,{"href":"/book.html","children":"Book"}]]}],["$","a",null,{"className":"talk","href":"/contact.html","children":"Get in touch ↗"}]]}],[["$","div",null,{"id":"cover","className":"universe","children":[["$","h1",null,{"aria-label":"Satish Kalivarapu","children":[["$","span",null,{"children":"SATISH"}],["$","span",null,{"children":"KALIVARAPU"}]]}],["$","div",null,{"className":"caption","children":["AI & ML student",["$","br",null,{}],["$","i",null,{"children":"and author."}]]}],["$","div",null,{"className":"cosmic","children":["You Are",["$","br",null,{}],["$","i",null,{"children":"the Cosmos"}]]}]]}],["$","div",null,{"className":"rail","children":[["$","span",null,{"children":"SRKR Engineering College"}],["$","a",null,{"href":"/work.html","children":"Skip to work ↗"}],["$","span",null,{"children":"Class of 2029"}]]}],["$","section",null,{"id":"contents","aria-label":"Portfolio index","children":[["$","div",null,{"className":"plate","aria-hidden":"true","children":[["$","div",null,{"className":"sample sample0","children":["I DO",["$","br",null,{}],["$","i",null,{"children":"everything."}]]}],["$","div",null,{"className":"sample sample1","children":["$","img",null,{"src":"/deal.webp","loading":"lazy","alt":""}]}],["$","div",null,{"className":"sample sample2","children":["$","img",null,{"src":"/cosmos-cover.jpg","loading":"lazy","alt":""}]}],["$","div",null,{"className":"sample sample3","children":["$","img",null,{"src":"/proof2.webp","loading":"lazy","alt":""}]}],["$","div",null,{"className":"sample sample4","children":["Let’s",["$","br",null,{}],["$","i",null,{"children":"talk."}]]}]]}],["$","div",null,{"className":"directory","children":[["$","small",null,{"children":"Portfolio / Contents"}],[["$","a","about",{"href":"/about.html","children":[["$","small",null,{"children":["0",1]}],"About me",["$","b",null,{"children":"↗"}]]}],["$","a","work",{"href":"/work.html","children":[["$","small",null,{"children":["0",2]}],"Selected work",["$","b",null,{"children":"↗"}]]}],["$","a","book",{"href":"/book.html","children":[["$","small",null,{"children":["0",3]}],"My book",["$","b",null,{"children":"↗"}]]}],["$","a","tools",{"href":"/tools.html","children":[["$","small",null,{"children":["0",4]}],"Toolkit",["$","b",null,{"children":"↗"}]]}],["$","a","contact",{"href":"/contact.html","children":[["$","small",null,{"children":["0",5]}],"Contact",["$","b",null,{"children":"↗"}]]}]]]}]]}]]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/41tj78ja-b9e8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1dhbn-k1m3tk2.js","async":true,"nonce":"$undefined"}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}]
+8:["$","$1","c",{"children":[["$","main",null,{"id":"top","className":"cosmos","style":{"--headline":"'anton', 'anton Fallback'"},"children":[["$","$L10",null,{}],["$","header",null,{"className":"bar","children":[["$","a",null,{"className":"crest","href":"/","aria-label":"Satish Kalivarapu home","children":["$","svg",null,{"viewBox":"0 0 86 46","aria-hidden":"true","fill":"currentColor","children":[["$","path",null,{"d":"M46 3H21C5 3 0 26 17 26H29C33 26 32 33 27 33H5L1 43H27C45 43 49 19 32 19H20C16 19 17 13 22 13H42Z"}],["$","path",null,{"fill":"#ff5a1f","d":"M49 3H60L56 19 73 3H86L64 24 78 43H64L54 28 50 43H39Z"}]]}]}],["$","nav",null,{"children":[["$","a",null,{"className":"index-link","href":"/#contents","children":"Index"}],["$","a",null,{"href":"/about.html","children":"About"}],["$","a",null,{"href":"/work.html","children":"Work"}],["$","a",null,{"href":"/book.html","children":"Book"}]]}],["$","a",null,{"className":"talk","href":"/contact.html","children":"Get in touch ↗"}]]}],[["$","div",null,{"id":"cover","className":"universe","children":[["$","h1",null,{"aria-label":"Satish Kalivarapu","children":[["$","span",null,{"children":"SATISH"}],["$","span",null,{"children":"KALIVARAPU"}]]}],["$","div",null,{"className":"caption","children":["AI & ML student",["$","br",null,{}],["$","i",null,{"children":"and author."}]]}],["$","div",null,{"className":"cosmic","children":["You Are",["$","br",null,{}],["$","i",null,{"children":"the Cosmos"}]]}]]}],["$","div",null,{"className":"rail","children":[["$","span",null,{"children":"SRKR Engineering College"}],["$","a",null,{"href":"/work.html","children":"Skip to work ↗"}],["$","span",null,{"children":"Class of 2029"}]]}],["$","section",null,{"id":"contents","aria-label":"Portfolio index","children":[["$","div",null,{"className":"plate","aria-hidden":"true","children":[["$","div",null,{"className":"sample sample0","children":["I DO",["$","br",null,{}],["$","i",null,{"children":"everything."}]]}],["$","div",null,{"className":"sample sample1","children":["$","video",null,{"muted":true,"playsInline":true,"loop":true,"preload":"none","poster":"/deal.webp","src":"/deal.mp4"}]}],["$","div",null,{"className":"sample sample2","children":["$","img",null,{"src":"/cosmos-cover.jpg","loading":"lazy","alt":""}]}],["$","div",null,{"className":"sample sample3","children":["$","img",null,{"src":"/proof2.webp","loading":"lazy","alt":""}]}],["$","div",null,{"className":"sample sample4","children":["Let’s",["$","br",null,{}],["$","i",null,{"children":"talk."}]]}]]}],["$","div",null,{"className":"directory","children":[["$","small",null,{"children":"Portfolio / Contents"}],[["$","a","about",{"href":"/about.html","children":[["$","small",null,{"children":["0",1]}],"About me",["$","b",null,{"children":"↗"}]]}],["$","a","work",{"href":"/work.html","children":[["$","small",null,{"children":["0",2]}],"Selected work",["$","b",null,{"children":"↗"}]]}],["$","a","book",{"href":"/book.html","children":[["$","small",null,{"children":["0",3]}],"My book",["$","b",null,{"children":"↗"}]]}],["$","a","tools",{"href":"/tools.html","children":[["$","small",null,{"children":["0",4]}],"Toolkit",["$","b",null,{"children":"↗"}]]}],["$","a","contact",{"href":"/contact.html","children":[["$","small",null,{"children":["0",5]}],"Contact",["$","b",null,{"children":"↗"}]]}]]]}]]}]]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/26jnqsm5sulrq.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/39-023xu2257b.js","async":true,"nonce":"$undefined"}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}]
 9:["$","$1","h",{"children":[null,["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L19"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
 c:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 6:C
