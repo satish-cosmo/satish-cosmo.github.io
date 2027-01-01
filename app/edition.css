@@ -177,3 +177,17 @@ header{view-transition-name:portfolio-header}
  .folio{font-size:clamp(10px,2.9vw,15px)}
 }
 .desk .volume section[id][hidden]{display:none!important}
+.volume{touch-action:pan-y pinch-zoom}
+.paper-layer,.surface,.surface:after{position:absolute;inset:0;pointer-events:none}
+.paper-layer{z-index:2}
+.surface{background:var(--paper);overflow:hidden;will-change:transform,clip-path}
+.surface:after{content:'';background:var(--curl)}
+.paper-back{background:repeating-linear-gradient(#efe7d9 0 30px,#dbd0bc 30px 31px)}
+.turn-corner{position:absolute;z-index:1;bottom:0;width:clamp(46px,4.8vw,78px);aspect-ratio:1;border:0;padding:0;background:transparent;cursor:grab;touch-action:none}
+.turn-corner.next{right:0}
+.turn-corner.prev{left:0;transform:scaleX(-1)}
+.turn-corner:before{content:'';position:absolute;inset:24% 0 0 24%;background:linear-gradient(135deg,transparent 38%,#28150438 48%,#fffaf2 51%,#c9bda9 74%,#8b7b65 100%);transition:inset .2s}
+.turn-corner:hover:before,.turn-corner:focus-visible:before{inset:0}
+.turning{cursor:grabbing;user-select:none}
+.turning .turn-corner{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.turn-corner:before{transition:none}}

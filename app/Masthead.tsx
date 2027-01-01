@@ -1,4 +1,5 @@
 'use client'
+import {bindPaper} from './paper'
 import {useLayoutEffect} from 'react'
 
 export default function Masthead(){
@@ -33,86 +34,16 @@ export default function Masthead(){
   }
   measure()
   const volume=document.querySelector<HTMLElement>('.volume')!
-  const pages=Array.from(volume.querySelectorAll('section'))
-  const desk=volume.parentElement!
-  let activePage=pages[0]
-  let clear=()=>{}
-  function select(page:HTMLElement,animate:boolean){
-   clear()
-   const old=activePage
-   activePage=page
-   pages.forEach(item=>item.hidden=item!==page)
-   desk.querySelectorAll('a').forEach(item=>{
-    if(item.hash==='#'+page.id)item.setAttribute('aria-current','page')
-    else item.removeAttribute('aria-current')
-   })
-   if(!animate||motion.matches||old===page)return
-   const forward=pages.indexOf(page)>pages.indexOf(old)
-   const mobile=innerWidth<=800
-   const sign=forward?-1:1
-   const layers:HTMLElement[]=[]
-   function copy(source:HTMLElement,right:boolean){
-    const sheet=source.cloneNode(true) as HTMLElement
-    sheet.hidden=false
-    sheet.inert=true
-    sheet.classList.add('leaf')
-    sheet.style.clipPath=mobile?'none':right?'inset(0 0 0 50%)':'inset(0 50% 0 0)'
-    volume.append(sheet)
-    layers.push(sheet)
-    return sheet
-   }
-   clear=()=>{layers.forEach(layer=>layer.remove());clear=()=>{}}
-   const finish=clear
-   const flat='perspective(190vw) rotateY(0deg)'
-   const edge=(angle:number)=>'perspective(190vw) rotateY('+angle+'deg)'
-   if(mobile){
-    if(!forward)copy(old,true)
-    const sheet=copy(forward?old:page,true)
-    sheet.style.transformOrigin='left center'
-    const frames=[{transform:flat,filter:'brightness(1)'},{transform:edge(-94),filter:'brightness(.64)'}]
-    sheet.animate(forward?frames:frames.reverse(),{duration:480,easing:'ease-in-out',fill:'both'}).onfinish=finish
-   }else{
-    copy(old,!forward)
-    copy(old,forward).animate([{transform:flat,filter:'brightness(1)'},{transform:edge(sign*90),filter:'brightness(.68)'}],{duration:330,easing:'ease-in',fill:'both'})
-    copy(page,!forward).animate([{transform:edge(-sign*90),filter:'brightness(.75)'},{transform:flat,filter:'brightness(1)'}],{delay:330,duration:380,easing:'ease-out',fill:'both'}).onfinish=finish
-   }
-  }
-  function restore(){
-   const destination=pages.find(item=>'#'+item.id===location.hash)
-   select(destination||pages[0],false)
-   if(destination)desk.scrollIntoView({behavior:'instant'})
-   update()
-  }
-  restore()
-  window.addEventListener('hashchange',restore)
-  function navigate(event:MouseEvent){
-   if(event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
-   const link=(event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
-   if(!link)return
-   const target=document.getElementById(link.hash.slice(1))
-   if(!target)return
-   event.preventDefault()
-   if(location.hash!==link.hash)history.pushState(null,'',link.hash)
-   if(target.id==='top'){
-    select(pages[0],false)
-    window.scrollTo({top:0,behavior:'instant'})
-   }else{
-    select(target,true)
-    desk.scrollIntoView({behavior:'instant'})
-   }
-   target.tabIndex=-1
-   target.focus({preventScroll:true})
-   update()
-  }
-  document.addEventListener('click',navigate)
+  const unbind=bindPaper(volume,motion,update)
   document.fonts.ready.then(measure)
   window.addEventListener('resize',measure)
   window.addEventListener('scroll',update,{passive:true})
   motion.addEventListener('change',update)
-  return ()=>{clear();window.removeEventListener('hashchange',restore);document.removeEventListener('click',navigate);clone.remove();name.style.opacity='';home.classList.remove('docked');window.removeEventListener('resize',measure);window.removeEventListener('scroll',update);motion.removeEventListener('change',update)}
+  return ()=>{unbind();clone.remove();name.style.opacity='';home.classList.remove('docked');window.removeEventListener('resize',measure);window.removeEventListener('scroll',update);motion.removeEventListener('change',update)}
  },[])
  return null
 }
+
 
 
 
