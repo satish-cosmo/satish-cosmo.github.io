@@ -1,7 +1,3 @@
 # Satish Kalivarapu
 
-Personal portfolio built with Next.js and TypeScript.
-
-Run `npm ci` and `npm run dev` for development. Run `npm run build` to export the static site to `out/`. Publish its contents and an empty `.nojekyll` file to the root of the `gh-pages` branch.
-
-The hero supports dragging the sun or moon, keyboard controls, pausing playback and reduced motion.
+Static personal portfolio. Run npm ci and npm run dev for local development. Run npm run build and publish out/ with an empty .nojekyll file on the gh-pages branch.

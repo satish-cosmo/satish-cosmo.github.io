@@ -1,8 +1,4 @@
-'use client'
-import {useEffect,useRef,useState} from 'react'
 import './edition.css'
-import {illuminate} from './lighting'
-import {animateRidge} from './ridge'
 const credentials=[
  ['Python Developer Certification','freeCodeCamp','Oct 2026','https://www.freecodecamp.org/certification/satishcosmo/python-v9'],
  ['Claude Code in Action','Anthropic Education','Aug 2026','https://verify.skilljar.com/c/d4jisr67wszh'],
@@ -16,104 +12,41 @@ const pieces=[
  ['You Are the Cosmos','Book','gargantua','https://amzn.in/d/00uj0SPd']
 ]
 export default function Portfolio(){
- const profile=useRef<HTMLDialogElement>(null)
- const [light,setLight]=useState(0)
- const [dragging,drag]=useState(false)
- const start=useRef({x:0,value:0}),moved=useRef(false)
- const night=light>=.52
- const [page,turn]=useState(0)
- const [list,compact]=useState(false)
-
- useEffect(()=>{
-  if(location.pathname.startsWith('/work'))document.getElementById('work')?.scrollIntoView({behavior:'instant'})
-  if(location.hash==='#about')profile.current?.showModal()
-  const root=document.getElementById('top')!
-  const stop=animateRidge(root),lights=illuminate(root)
-  return ()=>{stop();lights()}
- },[])
- return <main className="edition">
-  <section id="top" className={(night?'ridge dusk':'ridge')+(dragging?' adjusting':'')} style={{'--night':light} as React.CSSProperties}>
-   <img className="terrain" src="/meadow-3840.webp" srcSet="/meadow-1920.webp 1920w, /meadow-3840.webp 3840w" sizes="max(100vw, 178vh)" fetchPriority="high" alt=""/>
-   <video className="terrain footage" muted loop playsInline preload="none" aria-hidden="true"/><canvas className="meadow" aria-hidden="true"/><div className="sunlight"/><div className="sky"/><div className="afterglow"/><canvas className="lighting" aria-hidden="true"/>
-   <header><img src="/icon.svg" width="32" height="32" alt=""/><a className="dock" href="#top" aria-label="Back to top"><b>Satish</b> <i>Kalivarapu</i></a>
-    <button onClick={()=>profile.current?.showModal()}>About me</button><a href="#work">Work ↓</a><a href="#contact">Contact ↓</a>
-   </header>
-   <h1><b>Satish</b> <i>Kalivarapu</i></h1>
-   <button className="celestial" aria-label={night?'Switch to daylight':'Switch to moonlight'}
-    aria-describedby="sky-help" title="Drag to set the light · Tap to switch"
-    onPointerDown={e=>{
-     if(!e.isPrimary||e.button!==0)return
-     const button=e.currentTarget,sky=button.parentElement!
-     const value=parseFloat(getComputedStyle(sky).getPropertyValue('--night'))
-     start.current={x:e.clientX,value}
-     moved.current=false
-     button.setPointerCapture(e.pointerId)
-    }}
-    onPointerMove={e=>{
-     const button=e.currentTarget
-     if(!button.hasPointerCapture(e.pointerId))return
-     const distance=e.clientX-start.current.x
-     if(!moved.current&&Math.abs(distance)<3)return
-     moved.current=true
-     drag(true)
-     setLight(Math.min(1,Math.max(0,start.current.value+distance/(button.parentElement!.clientWidth*.62))))
-    }}
-    onLostPointerCapture={()=>drag(false)}
-    onClick={e=>{
-     if(e.detail===0||!moved.current)setLight(night?0:1)
-     moved.current=false
-    }}
-    onKeyDown={e=>{
-     if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
-      e.preventDefault()
-      setLight(v=>e.key==='Home'?0:e.key==='End'?1:Math.max(0,Math.min(1,v+(e.key==='ArrowLeft'?-.05:.05))))
-     }
-    }}>
-    <span aria-hidden="true"/>
-   </button>
-   <span hidden id="sky-help">Drag horizontally or use left and right arrows to set the light. Press Enter to switch between day and night.</span>
-   <div className="lower"><p>AI &amp; ML student, web developer<br/>and author of <em>You Are the Cosmos.</em></p><button className="playback">Pause scene</button><a href="#work">Skip to work ↓</a></div>
+ return <main id="top">
+  <header>
+   <a className="mark" aria-label="Satish Kalivarapu home" href="#top">SK<img src="/icon.svg" width="21" height="21" alt=""/></a>
+   <nav><a href="#about">About</a><a href="#work">Work</a><a href="#book">Book</a></nav>
+   <a className="contact" href="#contact">Get in touch ↘</a>
+  </header>
+  <section className="cover">
+   <div className="intro">
+    <h1>Satish<br/><i>Kalivarapu</i></h1>
+    <p>I study AI and machine learning, build websites and write about the universe.</p>
+    <a className="action" href="#work">Skip to work <span>↓</span></a>
+   </div>
+   <img className="poster" src="/poster.webp" width="1122" height="1402" fetchPriority="high" alt="An orange-jacketed figure holding a notebook beneath the moon, illustrated in halftone."/>
   </section>
-  <section id="work">
-   <div className="indexHead"><h2>Selected <i>work</i></h2><button aria-pressed={list} onClick={()=>compact(!list)}>{list?'Gallery view':'List view'}</button></div>
-   <div className={list?'collection rows':'collection'}>{pieces.map(([name,type,img,url],i)=><a key={name} href={url}>
-    <div><img loading="lazy" alt="" src={'/'+img+'.webp'}/></div>
-    <small>0{i+1} &nbsp; / &nbsp; {type}</small><strong>{name} ↗</strong>
-   </a>)}</div>
+  <div className="strip"><span>SRKR Engineering College</span><span>AI &amp; ML &nbsp; / &nbsp; Class of 2029</span><a href={linked}>LinkedIn ↗</a><a href="https://github.com/satish-cosmo">GitHub ↗</a></div>
+  <section id="about" className="spread">
+   <div><small>01 / About me</small><h2>On &amp; off<br/><i>screen.</i></h2></div>
+   <div className="notes"><p>I’m Satish, an AI and machine learning student at SRKR Engineering College. Right now I’m exploring how AI agents make decisions and learning to design better interfaces.</p>
+    <p>Away from my laptop, I write about cosmology and consciousness, make time for fitness and help organise college activities.</p>
+    <details><summary>My toolkit</summary><p>Python (intermediate), C and Java (beginner). I use GitHub, Claude, ChatGPT and Antigravity.</p></details>
+    <details><summary>Certifications (04)</summary>{credentials.map(([name,org,date,url])=><a key={name} href={url}>{name} ↗<small>{org} · {date}</small></a>)}</details>
+   </div>
   </section>
-  <section className="beyond">
-   <div><small>Beyond code</small><h2>Life off <i>screen.</i></h2></div>
-   <div><p>Where does consciousness fit into the universe? That question became my book, <em>You Are the Cosmos</em>. Away from my desk, I make time for fitness.</p>
-   <button onClick={()=>{turn(0);profile.current?.showModal()}}>Read my story ↗</button></div>
+  <section id="work"><small>02 / Projects</small><h2>Selected <i>work.</i></h2>
+   <div className="projects">{pieces.slice(0,2).map(([name,type,img,url])=><a href={url} key={name}><img loading="lazy" src={'/'+img+'.webp'} alt=""/><strong>{name} ↗</strong><small>{type}</small></a>)}</div>
   </section>
-  <section id="contact"><small>Internships, hackathons &amp; collaborations</small>
-   <a href={linked}>Let’s <i>talk.</i> <span>↗</span></a>
+  <section id="book" className="spread">
+   <img loading="lazy" src="/gargantua.webp" alt="Light bending around a black hole"/>
+   <div><small>03 / Published May 2, 2025</small><h2>You Are<br/><i>the Cosmos</i></h2>
+   <p>Where does consciousness fit into the universe? That question became my first book.</p>
+   <a className="action" href={pieces[2][3]}>View on Amazon <span>↗</span></a></div>
   </section>
-  <footer><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer><dialog ref={profile} data-lenis-prevent="" className="profile" aria-label="About Satish">
-   <button className="dismiss" onClick={()=>profile.current?.close()}>Close ×</button>
-   <aside>
-    <span>Satish Kalivarapu &nbsp; / &nbsp; Personal notes</span>
-    <h2>About<br/><i>me.</i></h2>
-    <div className="chapters">{['Story','Toolkit','Credentials'].map((label,i)=><button key={label} aria-pressed={i===page} onClick={()=>turn(i)}>0{i+1} &nbsp;{label}</button>)}</div>
-   </aside>
-   <article key={page}>
-    <small>0{page+1} &nbsp; / &nbsp; 03</small>
-    {page===0?<><h3>Hi, I’m <i>Satish.</i></h3>
-    <p>I study artificial intelligence and machine learning at SRKR Engineering College, class of 2029.</p>
-    <p>On May 2, 2025, I published <em>You Are the Cosmos</em>, a book about cosmology and consciousness. These days I’m learning about agentic AI, designing websites and making time for fitness.</p>
-    <p>I’ve also helped organise activities at college.</p></>:page===1?<><h3>My <i>toolkit.</i></h3>
-    <h4>Programming</h4><p>Python at an intermediate level, with beginner experience in C and Java.</p>
-    <h4>Everyday tools</h4><p>GitHub, Claude, ChatGPT and Antigravity.</p>
-    <h4>Currently exploring</h4><p>Frontend development, UI design and agentic AI.</p></>:<><h3>Credentials</h3>
-    {credentials.map(([name,org,date,url])=><a key={name} href={url}>{name} ↗<small>{org} · {date}</small></a>)}</>}
-    <div className="signoff"><a href={linked}>LinkedIn ↗</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><button onClick={()=>turn((page+1)%3)}>{page===2?'First page':'Next page'} →</button></div>
-   </article>
-  </dialog></main>}
-
-
-
-
-
-
-
-
+  <section id="contact"><small>04 / Contact</small><p>Open to internships, hackathons and collaborations.</p>
+   <a href={linked}>Let’s <i>talk.</i> ↗</a>
+  </section>
+  <footer><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer>
+ </main>
+}

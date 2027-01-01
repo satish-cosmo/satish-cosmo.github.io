@@ -1,7 +1,4 @@
 import localFont from 'next/font/local'
-import 'lenis/dist/lenis.css'
-import './style.css'
-import './work.css'
 
 const inter = localFont({src:'../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2', weight:'100 900'})
 const instrument = localFont({variable:'--display',src:[
