@@ -3,7 +3,7 @@
 :HL["/_next/static/media/instrument_serif_latin_400_italic-s.p.20ms_tk9_ox4i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/instrument_serif_latin_400_normal-s.p.38vth-w3p89nj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/inter_tight_latin_wght_normal-s.p.0adp4xpjpx3qy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/26jnqsm5sulrq.css","style"]
+:HL["/_next/static/chunks/1m1t88f43xqrw.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"work","h":96,"c":"$Q2"}]]
-0:{"b":"YKydw-N6pv8br6lsk6joF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"uzybNA0Doy1egrTOZIJKl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
