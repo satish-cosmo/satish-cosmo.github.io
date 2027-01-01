@@ -1,3 +1,13 @@
+export function reveal(layer:HTMLElement,progress:number,direction:number){
+ const edge=100*(1-progress)
+ const slope=5*Math.sin(progress*Math.PI)
+ const a=edge-slope,b=edge+slope
+ layer.style.clipPath=direction===1?
+  'polygon('+a+'% 0,100% 0,100% 100%,'+b+'% 100%)':
+  'polygon(0 0,'+(100-a)+'% 0,'+(100-b)+'% 100%,0 100%)'
+ layer.style.transform='translate3d('+direction*(1-progress)*8+'%,0,0)'
+}
+
 export function bindSwipe(main:HTMLElement,signal:AbortSignal,index:number,
  preview:(index:number)=>HTMLElement|null,commit:(index:number)=>void){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -14,16 +24,7 @@ export function bindSwipe(main:HTMLElement,signal:AbortSignal,index:number,
    visible=direction
    layer=preview(neighbor(direction))??undefined
   }
-  if(layer){
-   const edge=100*(1-progress)
-   const slope=5*Math.sin(progress*Math.PI)
-   const a=edge-slope,b=edge+slope
-   const clip=direction===1?
-    'polygon('+a+'% 0,100% 0,100% 100%,'+b+'% 100%)':
-    'polygon(0 0,'+(100-a)+'% 0,'+(100-b)+'% 100%,0 100%)'
-   layer.style.clipPath=clip
-   layer.style.transform='translate3d('+direction*(1-progress)*8+'%,0,0)'
-  }
+  if(layer)reveal(layer,progress,direction)
  }
  function reset(){
   if(layer&&!signal.aborted)preview(-1)
@@ -33,7 +34,7 @@ export function bindSwipe(main:HTMLElement,signal:AbortSignal,index:number,
  }
  function down(e:PointerEvent){
   blockClick=false
-  if(settling||!e.isPrimary||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  if(main.classList.contains("navigating")||settling||!e.isPrimary||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   if((e.target as Element).closest('header,.reach,.turn,button,input,textarea,select,[contenteditable]'))return
   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,velocity:0}
  }

@@ -3,7 +3,7 @@ import {useLayoutEffect,useState} from 'react'
 import {flushSync} from 'react-dom'
 import {credentials,linked,pieces} from './content'
 import Motion from './Motion'
-import {bindSwipe} from './swipe'
+import {bindSwipe,reveal} from './swipe'
 
 const descriptions=[
  'What happens when two AI agents have to agree on a deal? I built TruNego to explore how they negotiate and make decisions.',
@@ -57,38 +57,111 @@ function Chapter({index}:{index:number}){
  </>
 }
 
-export default function Deck({initial}:{initial:number}){
+export default function Deck({initial,children}:{initial:number,children:React.ReactNode}){
  const [active,setActive]=useState(initial)
  const [preview,setPreview]=useState(-1)
  useLayoutEffect(()=>{
   const main=document.querySelector<HTMLElement>('.cosmos')!
   const controls=new AbortController()
-  const change=(index:number,push:boolean)=>{
-   if(push)history.pushState({chapter:index},'','/'+ids[index]+'.html')
-   main.classList.add('changed')
-   window.scrollTo({top:0,behavior:'instant'})
-   flushSync(()=>{setActive(index);setPreview(-1)})
-   document.title=chapters[index]+' — Satish Kalivarapu'
-   try{sessionStorage.setItem('last-page',String(index))}catch{}
-   main.querySelector<HTMLElement>('.sr-title')?.focus({preventScroll:true})
-  }
-  bindSwipe(main,controls.signal,active,index=>{
+
+  const root=document.documentElement
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const urlFor=(i:number)=>i<0?'/':'/'+ids[i]+'.html'
+  const route=(url:URL)=>ids.findIndex(id=>url.pathname==='/'+id+'.html')
+  const show=(index:number)=>{
    flushSync(()=>setPreview(index))
    return main.querySelector<HTMLElement>('.swipe-preview')
-  },index=>change(index,true))
-  window.addEventListener('popstate',()=>{
-   const index=ids.indexOf(location.pathname.slice(1).replace(/\.html$/,''))
-   if(index>=0&&index!==active)change(index,false)
+  }
+  let frame=0
+  const change=(index:number,push:boolean,contents=false)=>{
+   if(push)history.pushState({chapter:index},'',urlFor(index)+(contents?'#contents':''))
+   main.classList.add('changed')
+   main.classList.remove('navigating')
+   window.scrollTo({top:0,behavior:'instant'})
+   flushSync(()=>{setActive(index);setPreview(-1)})
+   document.title=index<0?'Satish Kalivarapu — AI & ML student and author':chapters[index]+' — Satish Kalivarapu'
+   if(index>=0){
+    try{sessionStorage.setItem('last-page',String(index))}catch{}
+    main.querySelector<HTMLElement>('.sr-title')?.focus({preventScroll:true})
+   }else if(contents){
+    const contentsEl=main.querySelector<HTMLElement>('#contents')!
+    contentsEl.scrollIntoView({behavior:'instant'})
+    window.dispatchEvent(new Event('scroll'))
+    contentsEl.tabIndex=-1
+    contentsEl.focus({preventScroll:true})
+   }
+  }
+  function navigate(index:number,push:boolean,contents:boolean,fromIndex=false){
+   if(active===index){
+    const target=contents?main.querySelector('#contents'):main
+    if(push&&index<0&&location.hash!==(contents?target:''))history.pushState({},'',contents?'/#contents':'/')
+    target?.scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+    return
+   }
+   const swap=()=>change(index,push,contents)
+   if(reduced.matches){swap();return}
+   if(contents||fromIndex||index<0){
+    if(!document.startViewTransition){swap();return}
+    const chapter=active<0?index:active
+    if(contents||fromIndex){
+     root.dataset.sample=String(chapter)
+     root.dataset.chapter=String(chapter)
+     root.dataset.locked=''
+     root.dataset.trip=contents?'close':'open'
+    }
+    const transition=document.startViewTransition(swap)
+    transition.finished.finally(()=>{
+     delete root.dataset.trip;delete root.dataset.chapter;delete root.dataset.locked
+    })
+    return
+   }
+   const layer=show(index)
+   if(!layer){swap();return}
+   main.classList.add('navigating')
+   const wrap=active>=0&&Math.abs(index-active)===ids.length-1
+   const dir=(index>active)!==wrap?1:-1
+   const start=performance.now()
+   function advance(now:number){
+    if(!layer||controls.signal.aborted)return
+    const p=Math.min(1,Math.max(0,(now-start)/520))
+    reveal(layer,p*p*(3-2*p),dir)
+    if(p<1){frame=requestAnimationFrame(advance);return}
+    layer.style.clipPath='';layer.style.transform=''
+    swap()
+   }
+   advance(start)
+  }
+  if(active>=0)bindSwipe(main,controls.signal,active,show,index=>change(index,true))
+  main.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+   const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]')
+   if(!link||link.target||link.hasAttribute('download'))return
+   const url=new URL(link.href)
+   if(url.origin!==location.origin)return
+   if(link.getAttribute('href')==='#top'){event.preventDefault();window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});return}
+   const index=route(url)
+   if(index<0&&!['/','/index.html','/cosmos.html'].includes(url.pathname))return
+   event.preventDefault()
+   if(main.classList.contains('navigating')||main.classList.contains('swiping'))return
+   navigate(index,true,url.hash==='#contents',!!link.closest('.directory'))
   },{signal:controls.signal})
-  return ()=>controls.abort()
+  window.addEventListener('popstate',()=>{
+   cancelAnimationFrame(frame)
+   main.classList.remove('navigating')
+   if(main.querySelector('.swipe-preview'))show(-1)
+   const index=route(new URL(location.href))
+   navigate(index,false,location.hash==='#contents',active<0&&scrollY>innerHeight*.6)
+  },{signal:controls.signal})
+  return ()=>{cancelAnimationFrame(frame);controls.abort()}
  },[active])
  return <>
   <Motion key={active}/>
-  <span className="swipe-note" aria-hidden="true">↔ <span>Drag</span><b>Swipe</b> between chapters</span>
+  {active<0?children:<span className="swipe-note" aria-hidden="true">↔ <span>Drag</span><b>Swipe</b> between chapters</span>}
   {[active,preview].filter(n=>n>=0).map(n=>
    <div key={n} inert={n!==active} className={n===active?'sheet':'sheet swipe-preview'}>
     <Chapter index={n}/>
    </div>)}
  </>
 }
+
 

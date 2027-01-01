@@ -84,7 +84,7 @@ export default function Motion(){
   gsap.registerPlugin(ScrollTrigger,SplitText)
   const media=gsap.matchMedia()
   media.add('(prefers-reduced-motion: no-preference)',()=>{
-   lenis=new Lenis({autoRaf:true,anchors:true,lerp:.14})
+   lenis=new Lenis({autoRaf:true,anchors:false,lerp:.14})
    const split=main.querySelector('.bio')?new SplitText(find('.bio>div p'),{type:'words',aria:'none',tag:'span'}):null
    if(split)gsap.from(split.words,{opacity:.74,stagger:.045,scrollTrigger:{trigger:'.bio',start:'top 88%',end:'center 65%',scrub:true}})
    if(find('.jacket'))gsap.to('.jacket',{yPercent:-6,scrollTrigger:{trigger:'#book',start:'top top',end:'bottom top',scrub:true}})
@@ -135,7 +135,7 @@ export default function Motion(){
     gsap.to(loader.querySelector('span'),{innerText:100,snap:{innerText:1},duration:.75,onComplete:()=>{loader.hidden=true}})
    }
   }catch{loader.hidden=true}
-  return ()=>{controls.abort();media.revert();observer.disconnect();words.forEach(w=>{w.copy.remove();w.source.style.opacity=''})}
+  return ()=>{controls.abort();logo.querySelector('svg')!.style.opacity='';media.revert();observer.disconnect();words.forEach(w=>{w.copy.remove();w.source.style.opacity=''})}
  },[])
  return <div className="intro-ring" hidden aria-hidden="true"><span>0</span></div>
 }
