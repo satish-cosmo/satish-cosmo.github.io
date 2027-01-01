@@ -59,7 +59,7 @@ body:has(.cosmos){margin:0;background:#07070a}
 .project h2{font-size:8.6vw;margin:3vw 0 1vw}
 .project strong{color:var(--orange);font-size:clamp(18px,1.6vw,32px)}
 .project video{width:100%;max-height:68svh;object-fit:contain;transition:transform .5s}
-.project:hover video{transform:scale(1.04)}
+
 .project.shop{background:#10241b}
 .project.shop video{height:68svh;width:auto;max-width:100%;justify-self:center;border-radius:2vw}
 .project:focus-visible{outline-offset:-6px}
@@ -163,7 +163,7 @@ body:has(.cosmos){margin:0;background:#07070a}
 @media(prefers-reduced-motion:no-preference){
 
 
- html:not([data-trip]):not([data-turn]) .cosmos>.sr-title+section,html:not([data-trip]):not([data-turn]) .cosmos>.sr-title+footer{animation:arrive .38s cubic-bezier(.2,.8,.2,1)}
+ html:not([data-trip]):not([data-turn]) .cosmos:not(.changed)>.sheet:not(.swipe-preview)>.sr-title+section,html:not([data-trip]):not([data-turn]) .cosmos:not(.changed)>.sheet:not(.swipe-preview)>.sr-title+footer{animation:arrive .38s cubic-bezier(.2,.8,.2,1)}
  @keyframes arrive{from{opacity:0;transform:translateY(22px)}}
 }
 @media(min-width:801px){.cosmos #book .jacket{width:min(76%,39svh)}.cosmos #book{padding-block:6svh}}
@@ -178,7 +178,7 @@ html[data-locked] .sample{transition:none}
  html[data-trip] .bar{view-transition-name:bar}
  html[data-trip] :is(.plate,#about,#work .window,#book,#tools,#contact){view-transition-name:spread}
  html[data-chapter="0"] :is(.sample0,#about h2),
- html[data-chapter="1"] :is(.sample1 img,.deal video),
+ html[data-chapter="1"] :is(.sample1 video,.deal video),
  html[data-chapter="2"] :is(.sample2 img,.jacket),
  html[data-chapter="4"] :is(.sample4,.closing){view-transition-name:detail}
  html[data-trip] .directory{view-transition-name:directory}
@@ -235,11 +235,28 @@ html[data-locked] .sample{transition:none}
 .reach-contact{margin-right:auto}
 .reach svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .reach a:hover,.reach a:focus-visible{color:var(--orange)}
-.cosmos:has(>.turn)>:is(section,footer){touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.sheet>:is(section,footer){touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .cosmos.swiping{cursor:grabbing}
-.cosmos.swipe-preview{position:fixed;inset:var(--bar) 0 0;z-index:11;overflow:hidden;pointer-events:none;will-change:clip-path,transform}
+.sheet.swipe-preview{background:#07070a;position:fixed;inset:var(--bar) 0 0;z-index:11;overflow:hidden;pointer-events:none;will-change:clip-path,transform}
 .swipe-preview:after{display:none}
 .swipe-preview .window{position:static}
 .swipe-preview #work{height:auto}
-.swipe-preview .jacket{transform:translateY(8%) rotateY(15deg) rotateZ(-5deg)}
-html[data-swiped] .cosmos>.sr-title+section,html[data-swiped] .cosmos>.sr-title+footer{animation:none}
+.swipe-preview .jacket{transform:rotateY(15deg) rotateZ(-5deg)}
+.swipe-note{position:fixed;top:calc(var(--bar) + 10px);right:4vw;z-index:9;pointer-events:none;font:11px/1.4 monospace;letter-spacing:.035em;color:var(--white);animation:guide 5s forwards}
+.swipe-note b{display:none}
+@keyframes guide{0%,100%{opacity:0}15%,76%{opacity:.85}}
+.hint-used .swipe-note{display:none}
+@media(pointer:coarse){.swipe-note span{display:none}.swipe-note b{display:inline;font-weight:400}.swipe-note{font-size:10px;top:calc(var(--bar) + 6px)}}
+.sample1{background:radial-gradient(ellipse at 50% 48%,#4a2116,#161417 80%);transform:none;transition:opacity .26s}
+.sample1 video{width:91%;height:auto;box-shadow:0 14px 40px #0009;transform:translateY(4%);transition:transform .55s cubic-bezier(.22,.78,.2,1)}
+html[data-sample="1"] .sample1 video,html[data-locked] .sample1 video{transform:none}
+.project strong{display:inline-block;transition:translate .35s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .project:hover strong{translate:6px 0}
+ .project video{transition:transform .42s ease-out;transform:perspective(1300px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+}
+@media(max-width:800px){.sample1 video{width:auto;height:94%}}
+@media(prefers-reduced-motion:reduce){.swipe-note{animation:none;opacity:.8}}
+
+
+.cosmos:has(>.sheet:not(.swipe-preview)>:is(#about,#tools,#contact)) .swipe-note{color:#07070a}

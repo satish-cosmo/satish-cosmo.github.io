@@ -8,7 +8,7 @@ export const chapterScript = `
  const select=i=>{
   if(i>=0)root.dataset.sample=String(i)
  }
- const current=chapter(location.href)
+ let current=chapter(location.href)
  let frozen=false
  function remember(i){
   select(i)
@@ -18,17 +18,6 @@ export const chapterScript = `
  else if(location.hash==='#contents'){
   try{select(Number(sessionStorage.getItem('last-page')))}catch{}
  }
- try{
-  const key='swipe-to'
-  const value=sessionStorage.getItem(key)
-  if(value){
-   sessionStorage.removeItem(key)
-   if(value===location.pathname){
-    root.dataset.swiped=''
-    window.addEventListener('pageshow',()=>setTimeout(()=>delete root.dataset.swiped,600),{once:true})
-   }
-  }
- }catch{}
  function pick(e){
   if(frozen)return
   const a=e.target.closest?.('.directory a')
@@ -45,12 +34,9 @@ export const chapterScript = `
  })
  function transition(event,other,leaving){
   if(!other)return
+  current=chapter(location.href)
   const peer=chapter(other)
   const index=home(location.href)
-  if(root.hasAttribute('data-swiped')&&(!leaving||document.querySelector('.swipe-commit'))){
-   event.viewTransition?.skipTransition()
-   return
-  }
   if(current>=0&&peer>=0&&current!==peer){
    const vt=event.viewTransition
    if(!vt||matchMedia('(prefers-reduced-motion: reduce)').matches)return

@@ -1,5 +1,5 @@
 'use client'
-import {bindSwipe} from './swipe'
+
 
 import {useLayoutEffect} from 'react'
 import Lenis from 'lenis'
@@ -73,7 +73,7 @@ export default function Motion(){
    if(entry.isIntersecting&&!reduce.matches)v.play().catch(()=>{})
    else v.pause()
   }),{threshold:.15})
-  main.querySelectorAll('video').forEach(v=>observer.observe(v))
+  main.querySelectorAll('.project video').forEach(v=>observer.observe(v))
   let lenis:Lenis|undefined
   track?.addEventListener('focusin',e=>{
    if(!work.classList.contains('pinned')||!(e.target as Element).matches(':focus-visible'))return
@@ -87,9 +87,21 @@ export default function Motion(){
    lenis=new Lenis({autoRaf:true,anchors:true,lerp:.14})
    const split=main.querySelector('.bio')?new SplitText(find('.bio>div p'),{type:'words',aria:'none',tag:'span'}):null
    if(split)gsap.from(split.words,{opacity:.74,stagger:.045,scrollTrigger:{trigger:'.bio',start:'top 88%',end:'center 65%',scrub:true}})
-   if(find('.jacket'))gsap.from('.jacket',{yPercent:8,scrollTrigger:{trigger:'#book',start:'top bottom',end:'bottom top',scrub:true}})
+   if(find('.jacket'))gsap.to('.jacket',{yPercent:-6,scrollTrigger:{trigger:'#book',start:'top top',end:'bottom top',scrub:true}})
    const book=find('.jacket')
    const controller=new AbortController()
+   main.querySelectorAll<HTMLElement>('.project').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+     if(e.pointerType!=='mouse'||e.buttons)return
+     const r=card.getBoundingClientRect()
+     card.style.setProperty('--yaw',((e.clientX-r.left)/r.width-.5)*6+'deg')
+     card.style.setProperty('--pitch',(.5-(e.clientY-r.top)/r.height)*5+'deg')
+    },{signal:controller.signal})
+    card.addEventListener('pointerleave',()=>{
+     card.style.removeProperty('--yaw')
+     card.style.removeProperty('--pitch')
+    },{signal:controller.signal})
+   })
    for(const item of [book,...main.querySelectorAll<HTMLElement>('.magnet')]){
     if(!item)continue
     item.addEventListener('pointermove',e=>{
@@ -103,7 +115,18 @@ export default function Motion(){
    }
    return ()=>{controller.abort();lenis?.destroy();lenis=undefined;split?.revert()}
   })
-  if(find('.turn'))bindSwipe(main,controls.signal)
+  const sample=main.querySelector<HTMLVideoElement>('.sample1 video')
+  if(sample){
+   const sync=()=>{
+    if(document.documentElement.dataset.sample==='1'&&!reduce.matches)sample.play().catch(()=>{})
+    else sample.pause()
+   }
+   const watch=new MutationObserver(sync)
+   watch.observe(document.documentElement,{attributes:true,attributeFilter:['data-sample']})
+   controls.signal.addEventListener('abort',()=>watch.disconnect())
+   reduce.addEventListener('change',sync,opts)
+   sync()
+  }
   const loader=find('.intro-ring')
   try{
    if(words.length&&!sessionStorage.getItem('cosmos-intro')&&!reduce.matches&&!location.hash){
@@ -116,6 +139,8 @@ export default function Motion(){
  },[])
  return <div className="intro-ring" hidden aria-hidden="true"><span>0</span></div>
 }
+
+
 
 
 
