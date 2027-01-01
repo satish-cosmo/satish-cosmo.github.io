@@ -29,12 +29,25 @@ export default function Portfolio(){
    <img className="poster" src="/poster.webp" width="1122" height="1402" fetchPriority="high" alt="An orange-jacketed figure holding a notebook beneath the moon, illustrated in halftone."/>
   </section>
   <div className="strip"><span>SRKR Engineering College</span><span>AI &amp; ML &nbsp; / &nbsp; Class of 2029</span><a href={linked}>LinkedIn ↗</a><a href="https://github.com/satish-cosmo">GitHub ↗</a></div>
-  <section id="about" className="spread">
-   <div><small>01 / About me</small><h2>Code &amp;<br/><i>cosmos.</i></h2></div>
-   <div className="notes"><p>I’m Satish, an AI and machine learning student at SRKR Engineering College. Right now I’m exploring how AI agents make decisions and learning to design better interfaces.</p>
-    <p>Away from my laptop, I write about cosmology and consciousness, make time for fitness and help organise college activities.</p>
+  <section id="about" aria-label="About Satish">
+   <div className="notebook">
+    <div className="memo">
+     <small>01 / About me</small>
+     <h2>“I do<br/><i>everything.”</i></h2>
+     <svg className="scribble" viewBox="0 0 384 28" aria-hidden="true"><path d="M3 21 Q153 -3 378 8 Q215 7 51 24 Q204 9 339 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg>
+     <p>That’s my short answer when someone asks what I do.</p>
+     <p>I’m Satish, an AI and machine learning student at SRKR Engineering College. I’m curious about how two AI agents reach a deal. I’m just as curious about where consciousness fits in the universe.</p>
+     <p>One question led me to build TruNego. The other became my first book.</p>
+     <p>Between classes, I make time for fitness and help organise college events.</p>
+    </div>
+    <div className="notes">
+     <small>From my notebook</small>
+     <a href="#work"><i>02</i> What I build <span>↗</span></a>
+     <a href="#book"><i>03</i> What I wrote <span>↗</span></a>
+     <a href="#contact"><i>04</i> Let’s talk <span>↗</span></a>
     <details><summary>My toolkit</summary><p>Python (intermediate), C and Java (beginner). I use GitHub, Claude, ChatGPT and Antigravity.</p></details>
     <details><summary>Certifications (04)</summary>{credentials.map(([name,org,date,url])=><a key={name} href={url}>{name} ↗<small>{org} · {date}</small></a>)}</details>
+    </div>
    </div>
   </section>
   <section id="work"><small>02 / Projects</small><h2>Selected <i>work.</i></h2>
@@ -52,5 +65,6 @@ export default function Portfolio(){
   <footer><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer>
  </main>
 }
+
 
 

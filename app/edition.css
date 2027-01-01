@@ -119,3 +119,26 @@ header{view-transition-name:portfolio-header}
 @media(prefers-reduced-motion:no-preference){
  .projects.split{transition:grid-template-columns .6s cubic-bezier(.22,.75,.18,1)}
 }
+#about{padding-block:7svh}
+.notebook{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);box-shadow:0 3px #aca392,0 6px var(--paper),0 8px #30230d,0 18px 28px #531d002e;position:relative}
+.notebook>div{padding:clamp(32px,3.6vw,88px) 4.5vw}
+.memo{background:linear-gradient(270deg,#57310924,transparent 7%)}
+.memo h2{font-size:8.1vw;line-height:.83;margin:2.5vw 0 0}
+.scribble{display:block;width:90%;color:var(--accent);margin-bottom:1.4vw}
+.memo p{font-size:clamp(17px,1.36vw,32px);line-height:1.34;max-width:40em;margin-top:.75em}
+.notes{background:linear-gradient(90deg,#57310929,transparent 8%),repeating-linear-gradient(transparent 0 31px,#2516040a 31px 32px);border-left:1px solid #38240057}
+.notes>small{display:block;margin-bottom:3vw}
+.notes>a{display:flex;align-items:center;gap:1.3vw;font-size:3.6vw;font-weight:620;letter-spacing:-.05em;border-top:1px solid;padding:.48em 0}
+.notes>a i{font:italic 400 .65em var(--display),serif;letter-spacing:0}
+.notes>a span{margin-left:auto;font-size:.8em}
+.notes>a:hover,.notes>a:focus-visible{text-decoration:none;color:#ab320b}
+.notes details:last-child{border-bottom:1px solid}
+@media(max-width:800px){
+ .notebook{grid-template-columns:1fr}
+ .notebook>div{padding:7vw}
+ .memo{background:linear-gradient(0deg,#57310919,transparent 6%)}
+ .memo h2{font-size:17vw;margin-top:7vw}
+ .notes{border:0;border-top:1px solid #38240057;background:linear-gradient(#57310915,transparent 8%),repeating-linear-gradient(transparent 0 31px,#2516040a 31px 32px)}
+ .notes>a{font-size:7.6vw;gap:4vw}
+ .notes>small{margin-bottom:6vw}
+}
