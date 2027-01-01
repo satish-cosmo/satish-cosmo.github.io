@@ -9,8 +9,8 @@ const credentials=[
 ]
 const linked='https://www.linkedin.com/in/satish-kalivarapu-92925a36a/'
 const pieces=[
- ['TruNego','AI negotiation','trunego','https://trunego.onrender.com/'],
- ['Basketly','Grocery website','basket1280','https://basketly-mobile.vercel.app/'],
+ ['TruNego','AI negotiation','deal','https://trunego.onrender.com/'],
+ ['Basketly','Grocery website','shop','https://basketly-mobile.vercel.app/'],
  ['You Are the Cosmos','Book','gargantua','https://amzn.in/d/00uj0SPd']
 ]
 export default function Portfolio(){
@@ -30,7 +30,7 @@ export default function Portfolio(){
   </section>
   <div className="strip"><span>SRKR Engineering College</span><span>AI &amp; ML &nbsp; / &nbsp; Class of 2029</span><a href={linked}>LinkedIn ↗</a><a href="https://github.com/satish-cosmo">GitHub ↗</a></div>
   <section id="about" className="spread">
-   <div><small>01 / About me</small><h2>On &amp; off<br/><i>screen.</i></h2></div>
+   <div><small>01 / About me</small><h2>Code &amp;<br/><i>cosmos.</i></h2></div>
    <div className="notes"><p>I’m Satish, an AI and machine learning student at SRKR Engineering College. Right now I’m exploring how AI agents make decisions and learning to design better interfaces.</p>
     <p>Away from my laptop, I write about cosmology and consciousness, make time for fitness and help organise college activities.</p>
     <details><summary>My toolkit</summary><p>Python (intermediate), C and Java (beginner). I use GitHub, Claude, ChatGPT and Antigravity.</p></details>
@@ -38,7 +38,7 @@ export default function Portfolio(){
    </div>
   </section>
   <section id="work"><small>02 / Projects</small><h2>Selected <i>work.</i></h2>
-   <Showcase/><div className="projects">{pieces.slice(0,2).map(([name,type,,url])=><a href={url} key={name}><strong>{name} ↗</strong><small>{type}</small></a>)}</div>
+   <Showcase projects={pieces.slice(0,2)}/>
   </section>
   <section id="book" className="spread">
    <img loading="lazy" src="/gargantua.webp" alt="Light bending around a black hole"/>
@@ -52,4 +52,5 @@ export default function Portfolio(){
   <footer><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer>
  </main>
 }
+
 
