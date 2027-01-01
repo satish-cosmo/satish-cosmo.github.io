@@ -2,7 +2,7 @@
 a:"/_next/static/chunks/12zzghlqdi8c5.js"
 b:I[68027,["$a"],"default",1]
 :HL["/_next/static/chunks/0xexocjlyykmo.css","style"]
-2:Tb2e,
+2:Td71,
 (()=>{
  const ids=['about','work','book','tools','contact']
  const root=document.documentElement
@@ -39,6 +39,20 @@ b:I[68027,["$a"],"default",1]
   if(!other)return
   const peer=chapter(other)
   const index=home(location.href)
+  if(current>=0&&peer>=0&&current!==peer){
+   const vt=event.viewTransition
+   if(!vt||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+   const from=leaving?current:peer
+   const to=leaving?peer:current
+   // Contact loops back to About via Next. History retraces that path.
+   const wrap=Math.abs(to-from)===ids.length-1
+   const forward=wrap?to<from:to>from
+   root.dataset.turn=forward?'forward':'back'
+   const clear=()=>delete root.dataset.turn
+   if(leaving)window.addEventListener('pageshow',clear,{once:true})
+   vt.finished.then(clear,clear)
+   return
+  }
   if(index?peer<0:!home(other))return
   const returning=leaving?!index:index
   const target=index?location.href:other
@@ -82,7 +96,7 @@ b:I[68027,["$a"],"default",1]
 6:X
 7:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L8","p":false,"v":null}}]]
 4:[["children",{"s":"/_not-found","h":512,"d":{"r":"$L5","p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"d_caHFz5JhO6aCq_XpDPl"}
+0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"9757yhcyBDIlh5EX_AAm9"}
 d:I[39756,["$a"],"default"]
 e:I[37457,["$a"],"default"]
 f:I[97367,["$a"],"OutletBoundary"]

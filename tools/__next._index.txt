@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
 :HL["/_next/static/chunks/0xexocjlyykmo.css","style"]
-2:Tb2e,
+2:Td71,
 (()=>{
  const ids=['about','work','book','tools','contact']
  const root=document.documentElement
@@ -37,6 +37,20 @@
   if(!other)return
   const peer=chapter(other)
   const index=home(location.href)
+  if(current>=0&&peer>=0&&current!==peer){
+   const vt=event.viewTransition
+   if(!vt||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+   const from=leaving?current:peer
+   const to=leaving?peer:current
+   // Contact loops back to About via Next. History retraces that path.
+   const wrap=Math.abs(to-from)===ids.length-1
+   const forward=wrap?to<from:to>from
+   root.dataset.turn=forward?'forward':'back'
+   const clear=()=>delete root.dataset.turn
+   if(leaving)window.addEventListener('pageshow',clear,{once:true})
+   vt.finished.then(clear,clear)
+   return
+  }
   if(index?peer<0:!home(other))return
   const returning=leaving?!index:index
   const target=index?location.href:other
@@ -78,7 +92,7 @@
  window.addEventListener('pageshow',()=>{if(!frozen)delete root.dataset.locked})
 })()
 5:X
-0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":"$@4","v":null,"s":"$5"}}},"u":"$@6","b":"d_caHFz5JhO6aCq_XpDPl"}
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0xexocjlyykmo.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"children":"@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":"$@4","v":null,"s":"$5"}}},"u":"$@6","b":"9757yhcyBDIlh5EX_AAm9"}
 7:"/_next/static/chunks/12zzghlqdi8c5.js"
 8:I[39756,["$7"],"default"]
 9:I[37457,["$7"],"default"]
