@@ -63,11 +63,20 @@ export default function Edition({page='home'}:{page?:string}){
    <p>Python (intermediate), C and Java (beginner). I use GitHub, Claude, ChatGPT and Antigravity.</p>
    {credentials.map(([name,org,date,url],i)=><a className="credential" href={url} key={name}><span>{name}</span><small>{org} · {date}</small>↗<img loading="lazy" className="proof" src={`/proof${i}.webp`} alt=""/></a>)}
   </section>}
-{page==="contact"&&<footer id="contact"><small>05 / Contact</small><p>Open to internships, hackathons and collaborations.</p>
+{page==="contact"&&<footer role="region" aria-label="Contact" id="contact"><small>05 / Contact</small><p>Open to internships, hackathons and collaborations.</p>
    <a className="closing" href={linked}>Let’s <i>talk.</i> ↗</a>
-   <div><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a className="magnet" href={linked}>LinkedIn ↗</a></div>
+   <div><a href="#top">Back to top ↑</a></div>
   </footer>}
 <div className="turn"><a href="/#contents">← Contents</a><a href={'/'+ids[next]+'.html'}>Next / {chapters[next]} ↗</a></div>
+  <div className="reach" role="contentinfo">
+   <a className="reach-contact" href={page==='contact'?linked:'/contact.html'}>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+    {page==='contact'?'Message on LinkedIn':'Get in touch'} ↗
+   </a>
+   <a href={linked} aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m4 0v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="7" cy="6.8" r=".65"/></svg></a>
+   <a href="https://github.com/satish-cosmo" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21.6a10 10 0 1 1 6 0v-3.2c0-1.1-.3-1.8-.9-2.2 2.9-.3 5-1.6 5-5a4 4 0 0 0-1.1-3 4.8 4.8 0 0 0-.1-3s-1.2-.3-3.4 1.1a12 12 0 0 0-5 0C7.3 4.9 6.1 5.2 6.1 5.2a5 5 0 0 0-.1 3 4 4 0 0 0-1.1 3c0 3.4 2.1 4.7 5 5-.6.4-.9 1.1-.9 2.2zM9 19c-4 1-3-2-5-2"/></svg></a>
+  </div>
   </>}
  </main>
 }
+

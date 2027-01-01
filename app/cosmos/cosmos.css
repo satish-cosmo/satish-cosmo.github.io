@@ -230,3 +230,16 @@ html[data-locked] .sample{transition:none}
   50%{clip-path:polygon(0 0,62% 0,49% 100%,0 100%)}
   to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}}
 }
+.cosmos .reach{display:flex;align-items:center;gap:6px;border-top:1px solid #fff3;margin:0 4vw;padding:14px 0 24px}
+.reach a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;gap:12px}
+.reach-contact{margin-right:auto}
+.reach svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.reach a:hover,.reach a:focus-visible{color:var(--orange)}
+.cosmos:has(>.turn)>:is(section,footer){touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.cosmos.swiping{cursor:grabbing}
+.cosmos.swipe-preview{position:fixed;inset:var(--bar) 0 0;z-index:11;overflow:hidden;pointer-events:none;will-change:clip-path,transform}
+.swipe-preview:after{display:none}
+.swipe-preview .window{position:static}
+.swipe-preview #work{height:auto}
+.swipe-preview .jacket{transform:translateY(8%) rotateY(15deg) rotateZ(-5deg)}
+html[data-swiped] .cosmos>.sr-title+section,html[data-swiped] .cosmos>.sr-title+footer{animation:none}

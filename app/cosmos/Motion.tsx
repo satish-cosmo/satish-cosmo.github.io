@@ -1,4 +1,6 @@
 'use client'
+import {bindSwipe} from './swipe'
+
 import {useLayoutEffect} from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
@@ -101,6 +103,7 @@ export default function Motion(){
    }
    return ()=>{controller.abort();lenis?.destroy();lenis=undefined;split?.revert()}
   })
+  if(find('.turn'))bindSwipe(main,controls.signal)
   const loader=find('.intro-ring')
   try{
    if(words.length&&!sessionStorage.getItem('cosmos-intro')&&!reduce.matches&&!location.hash){
@@ -113,6 +116,7 @@ export default function Motion(){
  },[])
  return <div className="intro-ring" hidden aria-hidden="true"><span>0</span></div>
 }
+
 
 
 

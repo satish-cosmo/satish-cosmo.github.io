@@ -18,6 +18,17 @@ export const chapterScript = `
  else if(location.hash==='#contents'){
   try{select(Number(sessionStorage.getItem('last-page')))}catch{}
  }
+ try{
+  const key='swipe-to'
+  const value=sessionStorage.getItem(key)
+  if(value){
+   sessionStorage.removeItem(key)
+   if(value===location.pathname){
+    root.dataset.swiped=''
+    window.addEventListener('pageshow',()=>setTimeout(()=>delete root.dataset.swiped,600),{once:true})
+   }
+  }
+ }catch{}
  function pick(e){
   if(frozen)return
   const a=e.target.closest?.('.directory a')
@@ -36,6 +47,10 @@ export const chapterScript = `
   if(!other)return
   const peer=chapter(other)
   const index=home(location.href)
+  if(root.hasAttribute('data-swiped')&&(!leaving||document.querySelector('.swipe-commit'))){
+   event.viewTransition?.skipTransition()
+   return
+  }
   if(current>=0&&peer>=0&&current!==peer){
    const vt=event.viewTransition
    if(!vt||matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -91,5 +106,6 @@ export const chapterScript = `
  window.addEventListener('pageshow',()=>{if(!frozen)delete root.dataset.locked})
 })()
 `
+
 
 
