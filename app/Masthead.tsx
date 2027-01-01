@@ -32,12 +32,31 @@ export default function Masthead(){
    update()
   }
   measure()
+  function navigate(event:MouseEvent){
+   if(event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+   const link=(event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
+   if(!link)return
+   const target=document.getElementById(link.hash.slice(1))
+   if(!target)return
+   event.preventDefault()
+   const reveal=()=>{
+    if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+    target.scrollIntoView({behavior:'instant'})
+    target.tabIndex=-1
+    target.focus({preventScroll:true})
+    update()
+   }
+   if(motion.matches||!document.startViewTransition)reveal()
+   else document.startViewTransition(reveal)
+  }
+  document.addEventListener('click',navigate)
   document.fonts.ready.then(measure)
   window.addEventListener('resize',measure)
   window.addEventListener('scroll',update,{passive:true})
   motion.addEventListener('change',update)
-  return ()=>{clone.remove();name.style.opacity='';home.classList.remove('docked');window.removeEventListener('resize',measure);window.removeEventListener('scroll',update);motion.removeEventListener('change',update)}
+  return ()=>{document.removeEventListener('click',navigate);clone.remove();name.style.opacity='';home.classList.remove('docked');window.removeEventListener('resize',measure);window.removeEventListener('scroll',update);motion.removeEventListener('change',update)}
  },[])
  return null
 }
+
 
