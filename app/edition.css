@@ -142,3 +142,38 @@ header{view-transition-name:portfolio-header}
  .notes>a{font-size:7.6vw;gap:4vw}
  .notes>small{margin-bottom:6vw}
 }
+.desk{background:var(--accent);padding:4svh var(--pad) 2svh;overflow:clip;scroll-margin-top:max(70px,10svh)}
+.volume{position:relative;isolation:isolate;background:var(--paper);box-shadow:0 3px #aca392,0 6px var(--paper),0 8px var(--ink),0 18px 28px #531d002e}
+.volume section[id]{background:var(--paper);padding:3vw 4.5vw;min-height:72svh;position:relative}
+.volume section[hidden]{display:none}
+.volume #about{padding:0}
+.volume .notebook{min-height:inherit;box-shadow:none}
+.volume #work h2{font-size:clamp(44px,5vw,120px);margin:1vw 0 2vw}
+.volume .split{--height:clamp(235px,40svh,760px)}
+.volume .deal video{width:min(88%,66svh)}
+.volume #book{background:#090909;gap:8vw}
+.volume #book h2{font-size:6.6vw}
+.volume #book img{max-height:60svh;object-fit:contain}
+.volume #contact{display:flex;flex-direction:column;justify-content:center}
+.volume #contact a{font-size:14vw}
+.folio{display:flex;justify-content:space-between;margin-top:22px;font:500 clamp(12px,1vw,20px) monospace}
+.folio a{padding:12px 0}
+.folio a:is(:hover,[aria-current]){text-decoration:underline;text-underline-offset:5px}
+@media(min-width:801px){
+ .volume #book{display:grid;grid-template-columns:1fr 1fr}
+ .volume section:not(#about):after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 47%,#391c0026 49.95%,#fff3 50%,#371c001e 50.1%,transparent 54%)}
+}
+.volume section[hidden][id]{display:none}
+.volume .leaf[id]{position:absolute;inset:0;overflow:hidden;pointer-events:none;backface-visibility:hidden;will-change:transform}
+@media(max-width:800px){
+ .volume section[id]{padding:7vw;min-height:65svh}
+ .volume #book{display:flex;flex-direction:column;align-items:stretch;gap:4vw}
+ .volume #book h2{font-size:12vw}
+ .volume #book img{height:28svh}
+ .volume .split{--height:34svh}
+ .volume .deal video{width:47vw}
+ .volume #work h2{margin:6vw 0}
+ .volume .projects small{font-size:9px;letter-spacing:0}
+ .folio{font-size:clamp(10px,2.9vw,15px)}
+}
+.desk .volume section[id][hidden]{display:none!important}

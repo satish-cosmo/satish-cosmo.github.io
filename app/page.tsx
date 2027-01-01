@@ -29,7 +29,7 @@ export default function Portfolio(){
    <img className="poster" src="/poster.webp" width="1122" height="1402" fetchPriority="high" alt="An orange-jacketed figure holding a notebook beneath the moon, illustrated in halftone."/>
   </section>
   <div className="strip"><span>SRKR Engineering College</span><span>AI &amp; ML &nbsp; / &nbsp; Class of 2029</span><a href={linked}>LinkedIn ↗</a><a href="https://github.com/satish-cosmo">GitHub ↗</a></div>
-  <section id="about" aria-label="About Satish">
+  <div className="desk"><div className="volume"><section id="about" aria-label="About Satish">
    <div className="notebook">
     <div className="memo">
      <small>01 / About me</small>
@@ -62,9 +62,10 @@ export default function Portfolio(){
   <section id="contact"><small>04 / Contact</small><p>Open to internships, hackathons and collaborations.</p>
    <a href={linked}>Let’s <i>talk.</i> ↗</a>
   </section>
-  <footer><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer>
+  </div><div className="folio"><a href="#about">01 / About</a><a href="#work">02 / Work</a><a href="#book">03 / Book</a><a href="#contact">04 / Contact</a></div></div><footer><a href="#top">Back to top ↑</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><a href={linked}>LinkedIn ↗</a></footer>
  </main>
 }
+
 
 
 
