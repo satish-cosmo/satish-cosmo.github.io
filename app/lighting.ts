@@ -1,6 +1,6 @@
 export function illuminate(root:HTMLElement){
  const canvas=root.querySelector<HTMLCanvasElement>('.lighting')!
- const film=root.querySelector('video')!
+
  const still=root.querySelector<HTMLImageElement>('img.terrain')!
  const ctx=canvas.getContext('2d')!
  const sample=document.createElement('canvas')
@@ -13,19 +13,19 @@ export function illuminate(root:HTMLElement){
  function paint(now:number){
   frame=requestAnimationFrame(paint)
   if(!visible||now-last<31)return
-  const live=film.readyState>=2&&getComputedStyle(film).display!=='none'
-  if(!live&&!still.naturalWidth)return
+
+  if(!still.naturalWidth)return
   const light=+getComputedStyle(root).getPropertyValue('--night')
   const w=root.clientWidth,h=root.clientHeight
-  const state=[light,w,h,live?film.currentTime:-1].join('/')
+  const state=[light,w,h,still.currentSrc].join('/')
   if(state===prev)return
   last=now;prev=state
-  const width=live?film.videoWidth:still.naturalWidth,height=live?film.videoHeight:still.naturalHeight
+  const width=still.naturalWidth,height=still.naturalHeight
   const scale=Math.max(w/width,h/height)
   const ox=(w-width*scale)*.61,oy=(h-height*scale)*(innerWidth/innerHeight>=2?.7:.55)
   const sw=Math.min(560,w),sh=Math.round(h*sw/w)
   if(sample.width!==sw||sample.height!==sh){sample.width=sw;sample.height=sh}
-  src.drawImage(live?film:still,ox*sw/w,oy*sh/h,width*scale*sw/w,height*scale*sh/h)
+  src.drawImage(still,ox*sw/w,oy*sh/h,width*scale*sw/w,height*scale*sh/h)
   const data=src.getImageData(0,0,sw,sh)
   const rgb=data.data
   const dpr=Math.min(devicePixelRatio,1.5)
@@ -36,7 +36,7 @@ export function illuminate(root:HTMLElement){
   const sunX=w*(.19+.31*Math.min(.52,light)),moonX=w*(.82-.16*Math.min(.52,1-light))
   const original=rgb.slice()
   const horizon=(x:number)=>{
-   const col=Math.floor(x*sw/w)
+   const col=Math.max(0,Math.min(sw-1,Math.floor(x*sw/w)))
    for(let y=Math.floor(sh*.39);y<sh*.79;y++)if(original[(y*sw+col)*4+1]<193)return y*h/sh
    return h*.64
   }
@@ -49,12 +49,12 @@ export function illuminate(root:HTMLElement){
   })
   const active=coords[light<.5?0:1]
   button.style.left=active.x+'px';button.style.top=Math.min(active.y,active.edge)+'px'
-  // Use the source luminance gradient to shade opposing dune faces.
+  // Use the source luminance gradient to shade opposing mountain faces.
   const direction=1-light*2
   let minX=sw,maxX=0,minY=sh,maxY=0,count=0
   for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
    const k=(y*sw+x)*4,g=rgb[k+1]
-   if(y>sh*.45&&rgb[k]-g>49&&rgb[k]>110){
+   if(y>sh*.48&&y<sh*.73&&rgb[k]-g>75&&rgb[k+2]<55&&rgb[k]>115){
     minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);count++
    }
    const slope=((rgb[k-17]||g)-(rgb[k+15]||g))/105
@@ -67,8 +67,8 @@ export function illuminate(root:HTMLElement){
   src.putImageData(data,0,0);ctx.drawImage(sample,0,0,w,h)
   // Project a tapered, soft silhouette from the walker's ground contact point.
   if(count>15&&maxY-minY>6){
-   const footX=(minX+(maxX-minX)*.64)*w/sw,body=(maxY-minY)*h/sh*1.72
-   const footY=maxY*h/sh+body*.36
+   const footX=(minX+(maxX-minX)*.64)*w/sw,body=(maxY-minY)*h/sh*1.48
+   const footY=maxY*h/sh+body*.17
    const length=body*(.7+1.3*(1-Math.abs(direction)))
    const sign=light<.5?1:-1
    ctx.save();ctx.translate(footX,footY)
@@ -98,5 +98,6 @@ export function illuminate(root:HTMLElement){
  frame=requestAnimationFrame(paint)
  return ()=>{cancelAnimationFrame(frame);observer.disconnect()}
 }
+
 
 

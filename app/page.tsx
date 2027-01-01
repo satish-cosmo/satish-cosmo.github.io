@@ -33,8 +33,8 @@ export default function Portfolio(){
  },[])
  return <main className="edition">
   <section id="top" className={(night?'ridge dusk':'ridge')+(dragging?' adjusting':'')} style={{'--night':light} as React.CSSProperties}>
-   <img className="terrain" src="/ridge.png" fetchPriority="high" alt=""/>
-   <video className="terrain" playsInline muted loop preload="none" poster="/ridge.png" aria-hidden="true"/><div className="sunlight"/><div className="sky"/><div className="afterglow"/><canvas className="lighting" aria-hidden="true"/>
+   <img className="terrain" src="/meadow-3840.webp" srcSet="/meadow-1920.webp 1920w, /meadow-3840.webp 3840w" sizes="max(100vw, 178vh)" fetchPriority="high" alt=""/>
+   <canvas className="meadow" aria-hidden="true"/><div className="sunlight"/><div className="sky"/><div className="afterglow"/><canvas className="lighting" aria-hidden="true"/>
    <header><img src="/icon.svg" width="32" height="32" alt=""/><a className="dock" href="#top" aria-label="Back to top"><b>Satish</b> <i>Kalivarapu</i></a>
     <button onClick={()=>profile.current?.showModal()}>About me</button><a href="#work">Work ↓</a><a href={linked}>Contact ↗</a>
    </header>
@@ -101,6 +101,7 @@ export default function Portfolio(){
     <div className="signoff"><a href={linked}>LinkedIn ↗</a><a href="https://github.com/satish-cosmo">GitHub ↗</a><button onClick={()=>turn((page+1)%3)}>{page===2?'First page':'Next page'} →</button></div>
    </article>
   </dialog></main>}
+
 
 
 

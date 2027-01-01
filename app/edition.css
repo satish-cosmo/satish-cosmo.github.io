@@ -213,3 +213,7 @@
 .ridge.lit .afterglow{background:radial-gradient(ellipse 42% 19% at 35% 62%,#ffb250d9,transparent),linear-gradient(#28335666,#a24c4659 33%,#ff713989 56%,transparent 77%)}
 .ridge.lit .sky{opacity:calc(var(--night) + var(--gold)*.08)}
 .ridge.lit .celestial{z-index:1}
+.meadow{position:absolute;bottom:0;left:0;width:100%;height:46%;z-index:-2;pointer-events:none;filter:brightness(calc(1 - .52 * var(--night))) saturate(calc(1 - .32 * var(--night)))}
+.ridge:after{z-index:-1;background:linear-gradient(transparent 72%,#0d0904bb 95%,#090808e6)}
+.ridge .sky{mask-image:linear-gradient(black 43%,#0009 54%,#0003 62%,#0006 100%)}
+@media(prefers-reduced-motion:reduce){.meadow{display:none}}
