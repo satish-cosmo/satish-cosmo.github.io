@@ -5,5 +5,5 @@
 :HL["/_next/static/media/inter_tight_latin_wght_normal-s.p.0adp4xpjpx3qy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/chunks/26jnqsm5sulrq.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"tools","h":64,"c":"$Q2"}]]
-0:{"b":"7gkcpYpRXt1s4T3f4ztYK","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+1:[["children",{"s":"tools","h":96,"c":"$Q2"}]]
+0:{"b":"YKydw-N6pv8br6lsk6joF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
